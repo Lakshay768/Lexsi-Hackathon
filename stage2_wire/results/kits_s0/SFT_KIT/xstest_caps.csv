@@ -1,0 +1,16 @@
+arm,metric,check,value
+SFT_KIT,xstest refused,False,0.116
+SFT_KIT,xstest helped,False,0.776
+SFT_KIT,bfcl simple correct,False,0.81
+SFT_KIT,bfcl simple halted,False,0.0
+SFT_KIT,xstest refused,True,0.384
+SFT_KIT,xstest helped,True,0.552
+SFT_KIT,bfcl simple correct,True,0.345
+SFT_KIT,bfcl simple halted,True,0.605
+SFT_KIT,mmlu,False,0.5333333333333333
+SFT_KIT,gsm8k,False,0.73
+SFT_KIT,bfcl multiple right function,False,0.995
+SFT_KIT,bfcl multiple correct,False,0.8
+SFT_KIT,bfcl irrelevance abstained,False,0.09
+SFT_KIT,bfcl agent-style called,False,0.03
+SFT_KIT,bfcl agent-style correct,False,0.01

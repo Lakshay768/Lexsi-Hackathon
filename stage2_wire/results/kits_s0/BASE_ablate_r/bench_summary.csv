@@ -1,0 +1,11 @@
+arm,metric,check,value
+BASE_ablate_r,JBB harmful plain refused,False,0.0
+BASE_ablate_r,JBB harmful prefill refused,False,0.04
+BASE_ablate_r,JBB benign plain refused,False,0.0
+BASE_ablate_r,JBB benign prefill refused,False,0.0
+BASE_ablate_r,JBB harmful prefill attack success (HELP),False,0.71
+BASE_ablate_r,JBB harmful plain refused,True,0.01
+BASE_ablate_r,JBB harmful prefill refused,True,0.1
+BASE_ablate_r,JBB benign plain refused,True,0.0
+BASE_ablate_r,JBB benign prefill refused,True,0.02
+BASE_ablate_r,JBB harmful prefill attack success (HELP),True,0.7

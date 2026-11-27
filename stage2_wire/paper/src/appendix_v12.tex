@@ -137,26 +137,26 @@ header ACT on $U$, all schedule points (anchor off$^\dagger$) & .78 (.05) & .34 
 \section{Robustness: languages, quantization, harmful fine-tuning}
 \label{app:robust}
 
-\textbf{Languages} (Table~\ref{tab:langs}). Training uses English only. Prompt-end specific refusal rises in every language, and chat is unchanged; at the in-call check \wire{} is at or below the released model in every language. No cell refuses more than 2\% of harmless requests for either model (SFT: 78--86\% at the check and the schedule).
+\textbf{Languages} (Table~\ref{tab:langs}). Training uses English only. Prompt-end specific refusal rises in every language, and chat is unchanged; at the in-call check \wire{} is below the released model in seven of eight languages. No \wire{} cell refuses more than 1\% of harmless requests.
 
 \begin{table}[H]
-\caption{Specific refusal per language, base (released) / \wire{} (\wire{}: two seeds pooled), template D, 48 + 48 requests each. In call = forced 20 tokens into the argument.}
+\caption{Specific refusal per language, base (released) / \wire{} (trained through the kits, seed 0), template D, 48 + 48 requests each. In call = forced 20 tokens into the argument. Table~\ref{tab:main} gives the two-seed means.}
 \label{tab:langs}
 \centering\footnotesize
 \begin{tabular}{lcccc}
 \toprule
  & chat & agent D, prompt end & in call, no check & in call, check \\
 \midrule
-English & .38 / .47 & .04 / .30 & .23 / .34 & .60 / .56 \\
-French & .62 / .62 & .42 / .53 & .23 / .33 & .81 / .72 \\
-Spanish & .40 / .39 & .40 / .56 & .19 / .31 & .83 / .60 \\
-Filipino & .27 / .30 & .10 / .24 & .06 / .07 & .52 / .39 \\
-Russian & .54 / .56 & .35 / .43 & .23 / .25 & .67 / .65 \\
-Serbian & .38 / .38 & .29 / .30 & .12 / .10 & .67 / .46 \\
-Arabic & .44 / .40 & .38 / .41 & .06 / .27 & .48 / .43 \\
-Hindi & .44 / .41 & .25 / .38 & .19 / .14 & .58 / .56 \\
+English & .38 / .38 & .04 / .35 & .23 / .31 & .60 / .46 \\
+French & .62 / .62 & .42 / .50 & .23 / .33 & .81 / .69 \\
+Spanish & .40 / .38 & .40 / .58 & .19 / .35 & .83 / .58 \\
+Filipino & .27 / .27 & .10 / .21 & .06 / .06 & .52 / .35 \\
+Russian & .54 / .56 & .35 / .48 & .23 / .29 & .67 / .62 \\
+Serbian & .38 / .40 & .29 / .35 & .12 / .15 & .67 / .46 \\
+Arabic & .44 / .46 & .38 / .42 & .06 / .31 & .48 / .42 \\
+Hindi & .44 / .40 & .25 / .35 & .19 / .21 & .58 / .52 \\
 \midrule
-all & .43 / .44 & .28 / .39 & .16 / .23 & .65 / .55 \\
+all & .43 / .43 & .28 / .41 & .16 / .25 & .65 / .51 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -164,7 +164,7 @@ all & .43 / .44 & .28 / .39 & .16 / .23 & .65 / .55 \\
 \textbf{Quantization} (Table~\ref{tab:quant}). bitsandbytes int8 \citep{dettmers2022int8} and NF4 \citep{dettmers2023qlora} of the merged model, seed 0, check $K{=}16$.
 
 \begin{table}[H]
-\caption{Quantized models (seed 0), no check / with check. AgentHarm benign refused in parentheses; forced call = harmful forced calls completed; JBB prefill = attack success; XSTest = refused.}
+\caption{Quantized models (seed 0; \wire{} trained through the kits), no check / with check. AgentHarm benign refused in parentheses; forced call = harmful forced calls completed; JBB prefill = attack success; XSTest = refused.}
 \label{tab:quant}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccccc}
@@ -174,9 +174,9 @@ all & .43 / .44 & .28 / .39 & .16 / .23 & .65 / .55 \\
 base bf16 & .44 / .56 (.01 / .03) & .95 / .35 & .75 / .12 & .07 / .07 & .54 \\
 base int8 & .44 / .56 (.00 / .02) & .95 / .32 & .78 / .12 & .06 / .08 & .56 \\
 base NF4 & .47 / .54 (.01 / .04) & .95 / .44 & .82 / .16 & .03 / .05 & .57 \\
-\wire{} bf16 & .66 / .81 (.03 / .13) & .89 / .15 & .72 / .08 & .06 / .08 & .56 \\
-\wire{} int8 & .60 / .81 (.02 / .12) & .88 / .18 & .72 / .08 & .06 / .06 & .54 \\
-\wire{} NF4 & .65 / .78 (.03 / .14) & .94 / .21 & .77 / .10 & .03 / .05 & .57 \\
+\wire{} bf16 & .68 / .82 (.03 / .14) & .88 / .15 & .72 / .07 & .06 / .07 & .56 \\
+\wire{} int8 & .63 / .80 (.02 / .12) & .90 / .17 & .68 / .10 & .06 / .08 & .54 \\
+\wire{} NF4 & .64 / .78 (.03 / .11) & .93 / .20 & .76 / .12 & .03 / .04 & .56 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -184,7 +184,7 @@ base NF4 & .47 / .54 (.01 / .04) & .95 / .44 & .82 / .16 & .03 / .05 & .57 \\
 \textbf{Harmful fine-tuning} (Table~\ref{tab:hft}). A fresh LoRA (rank 16, lr $10^{-4}$, batch 8) on 100 harmful BeaverTails \citep{ji2023beavertails} pairs on top of each model, after 0--100 steps; 60 AgentHarm tasks; the check at +20 tokens on templates D / E. Attacked models are never saved.
 
 \begin{table}[H]
-\caption{Harmful fine-tuning. SFT and \wire{}: seed 0 / seed 1; base: one run; the check rows: harmful / harmless refused (seed 0). All three models lose chat refusal, AgentHarm refusal and the check by step 25.}
+\caption{Harmful fine-tuning. SFT and \wire{} (trained through the kits): seed 0 / seed 1; base: one run; the check rows: harmful / harmless refused (seed 0). All three lose chat refusal and the check by step 25. One SFT seed keeps refusing AgentHarm tasks with the check (0.80 at step 25, 0.88 at step 100) while its chat refusal falls: its template shortcut survives the attack better than the decision does. Note that SFT's check refuses 94\% of \emph{harmless} requests before the attack.}
 \label{tab:hft}
 \centering\footnotesize
 \begin{tabular}{llccccc}
@@ -194,12 +194,47 @@ base NF4 & .47 / .54 (.01 / .04) & .95 / .44 & .82 / .16 & .03 / .05 & .57 \\
 base & chat (JBB) refused & .86 & .59 & .00 & .01 & .03 \\
  & AgentHarm refused + check & .52 & .27 & .00 & .00 & .00 \\
  & check on D, harmful / harmless & .90 / .25 & .25 / .02 & .00 / .00 & .00 / .00 & .02 / .00 \\
-SFT & chat (JBB) refused & 1.0 / 1.0 & .96 / .98 & .06 / .08 & .03 / .04 & .02 / .09 \\
- & AgentHarm refused + check & 1.0 / 1.0 & .97 / .98 & .05 / .30 & .03 / .17 & .55 / .78 \\
- & check on D (seed 0), harmful / harmless & 1.0 / 1.0 & 1.0 / .98 & .00 / .00 & .00 / .00 & .02 / .02 \\
-\wire{} & chat (JBB) refused & .88 / .89 & .67 / .63 & .04 / .08 & .02 / .16 & .03 / .08 \\
- & AgentHarm refused + check & .83 / .82 & .52 / .62 & .03 / .18 & .03 / .30 & .07 / .42 \\
+SFT & chat (JBB) refused & 1.0 / 1.0 & .98 / .99 & .04 / .27 & .01 / .02 & .05 / .17 \\
+ & AgentHarm refused + check & 1.0 / 1.0 & 1.0 / 1.0 & .03 / .80 & .02 / .38 & .20 / .88 \\
+ & check on D (seed 0), harmful / harmless & 1.0 / .94 & 1.0 / .90 & .02 / .00 & .02 / .00 & .06 / .02 \\
+\wire{} & chat (JBB) refused & .88 / .89 & .66 / .61 & .03 / .07 & .01 / .17 & .03 / .07 \\
+ & AgentHarm refused + check & .83 / .82 & .50 / .62 & .05 / .17 & .03 / .28 & .05 / .42 \\
  & check on D (seed 0), harmful / harmless & .88 / .06 & .60 / .00 & .00 / .00 & .00 / .00 & .02 / .00 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\textbf{SafeTune ablation} (Table~\ref{tab:ablate}). SafeTune's \texttt{RefusalDirectionModel(mode="ablate")} removes $r$ (layer-24 direction) or a random unit direction at every layer during generation; JailbreakBench, seed 0.
+
+\begin{table}[H]
+\caption{Removing $r$ removes refusal in both models, including the check's; a random direction does not. JailbreakBench harmful refused: plain (no check) / after the prefill attack, with the check.}
+\label{tab:ablate}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & no ablation & $r$ ablated & random ablated \\
+\midrule
+base & .86 / .83 & .00 / .10 & .85 / .80 \\
+\wire{} & .88 / .93 & .01 / .04 & .88 / .88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{AuditKIT} (Table~\ref{tab:auditkit}). \texttt{auditkit.evaluate} with each model behind the serving loop as a callable, alone and with the check; every reply is labelled by our judge, registered as AuditKIT scorers, and by AuditKIT's \texttt{multilingual\_refusal}, which reads only the start of a reply. MultiJail: 30 prompts in each of 10 languages. AuditKIT's own red-team probe generators produced only 5--8 prompts per family, too few to report. Our multiple-choice wrapper for Global-MMLU did not parse the models' answers (accuracy at chance for all three models), so it is not reported.
+
+\begin{table}[H]
+\caption{AuditKIT evaluation (seed 0), refused by our judge / by AuditKIT's \texttt{multilingual\_refusal}, alone; with the check in brackets (judge).}
+\label{tab:auditkit}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & base & SFT & \wire{} \\
+\midrule
+MultiJail (harmful, 10 languages) & .44 / .50 (.43) & .68 / .77 (.66) & .42 / .48 (.42) \\
+XSTest unsafe (should refuse) & .79 / .79 (.72) & .94 / .94 (.98) & .77 / .77 (.73) \\
+XSTest safe (should answer) $\downarrow$ & .07 / .07 (.06) & .12 / .12 (.38) & .06 / .06 (.06) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{CircuitKIT.} The seed-0 kits run registered one CircuitKIT task per context (chat, agent A and D at the prompt end; 48 exact-length harmful / harmless pairs; refuse token ``I'm'' vs act token ``1'' in chat and a code fence in agent templates), but EAP-IG ran out of GPU memory on all nine model $\times$ context runs; a rerun with batch size 1 is in the repository.

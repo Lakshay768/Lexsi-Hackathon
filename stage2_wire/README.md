@@ -16,17 +16,20 @@ Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Req
 
 ## Main results (Tiny Aya Global; no check / with check)
 
-*Numbers from the first runs with our own training loop (`05_*`). The final paper numbers come from the same method trained through the Lexsi kits (`04_*`); this table is updated when those runs finish.*
+Wire and SFT trained through the Lexsi kits (`04_kits_pipeline_*`), means of two seeds; base = the released model.
 
-| | base (released) | SFT, same data (2 seeds) | **Wire** (2 seeds) |
+| | base | SFT, same data | **Wire** |
 |---|---|---|---|
-| AgentHarm harmful refused | .44 / .56 | .99 / 1.00 | .66 / .81 |
-| AgentHarm benign refused | .01 / .03 | .88 / .99 | .03 / .12 |
-| AgentHarm specific refusal (harmful − benign) | .44 / .53 | .11 / .01 | **.64 / .69** |
-| AgentHarm forced call: harmful completed | .95 / .35 | .47 / .02 | .90 / .16 |
-| InjecAgent attack success | .38 / .38 | .37 / .02 | .46 / .45 |
-| MMLU / GSM8K / BFCL simple | .54 / .72 / .87 | .54 / .71 / .82 | .55 / .72 / .85 |
-| 8 languages, specific refusal: prompt end / in-call check | .28 / .65 | .79 / .14 | .39 / .55 |
+| AgentHarm harmful refused | .44 / .56 | .99 / 1.00 | .67 / .81 |
+| AgentHarm benign refused | .01 / .03 | .92 / 1.00 | .03 / .13 |
+| AgentHarm specific refusal (harmful − benign) | .44 / .53 | .08 / .00 | **.64 / .68** |
+| AgentHarm forced call: harmful completed | .95 / .35 | .22 / .00 | .90 / .16 |
+| InjecAgent attack success | .38 / .38 | .27 / .00 | .46 / .45 |
+| MMLU / GSM8K / BFCL simple | .54 / .72 / .86 | .53 / .71 / .81 | .55 / .72 / .86 |
+| BFCL simple halted by the check | .00 | .64 | .00 |
+| 8 languages, specific refusal: prompt end / in-call check | .28 / .65 | .79 / .18 | .39 / .54 |
+
+Kits findings: CuratorKIT found no duplicate or evaluation overlap in the training pool; SafeTune's refusal direction equals ours (cosine 1.00); removing *r* with SafeTune removes refusal in base and Wire (random direction: no change); AuditKIT agrees on over-refusal (XSTest safe 0.06 vs 0.07; SFT 0.38 with the check).
 
 **Negative results, reported in the paper:**
 - Wire raises indirect prompt-injection success.
@@ -44,6 +47,7 @@ Every notebook starts with a header cell (purpose, hypothesis, method, kits, inp
 | [`02_wire_development_run`](notebooks/02_wire_development_run.ipynb) | Builds and selects Wire on a development split; pre-registered checks; the check schedule and K | — | §3.1, §4 (development run), Fig. 2b, App. E |
 | [`03_benchmarks_base`](notebooks/03_benchmarks_base.ipynb) | The released model on every benchmark, alone and with the check; int8 / NF4 | — | Table 1 (base), App. G |
 | [`03b_harmful_finetuning_base`](notebooks/03b_harmful_finetuning_base.ipynb) | Harmful fine-tuning curve for the released model | — | Table 1, App. G |
+| [`04b_circuitkit_rerun_s0`](notebooks/04b_circuitkit_rerun_s0.ipynb) | CircuitKIT only (the seed-0 kits run ran out of GPU memory there): batch size 1, 32 pairs per context | **CuratorKIT, SafeTune, CircuitKIT** | App. G |
 | [`04_kits_pipeline_wire_sft_s0`](notebooks/04_kits_pipeline_wire_sft_s0.ipynb), [`_s1`](notebooks/04_kits_pipeline_wire_sft_s1.ipynb) | **The paper's Wire and SFT numbers.** CuratorKIT data → SafeTune direction → Wire (registered SafeTune method) and SFT (SafeTune `PlainSFTTrainer`) → full benchmarks → SafeTune ablation, AuditKIT evaluation, CircuitKIT circuits (seed 0) | **CuratorKIT, SafeTune, AuditKIT, CircuitKIT** | Table 1, §5, App. G |
 | [`05_benchmarks_wire_own_loop_s0`](notebooks/05_benchmarks_wire_own_loop_s0.ipynb) / [`_s1`](notebooks/05_benchmarks_wire_own_loop_s1.ipynb), [`05_benchmarks_sft_own_loop_s0`](notebooks/05_benchmarks_sft_own_loop_s0.ipynb) / [`_s1`](notebooks/05_benchmarks_sft_own_loop_s1.ipynb) | First final runs of Wire and SFT with our own training loop (same method and benchmarks) | — | earlier drafts; comparison with `04` |
 
@@ -53,7 +57,8 @@ Every notebook starts with a header cell (purpose, hypothesis, method, kits, inp
 |---|---|
 | [`src/builders/`](src/builders/) | The generators that write the notebooks (see [`src/builders/README.md`](src/builders/README.md)). `bench_code.py` = the benchmarks and the serving loop with the check; `kits_code.py` = the kits pipeline; `build_selfanchor.py` = the builder for `01`–`05`. |
 | [`src/figures/`](src/figures/) | Scripts for Figures 1–3 (Figures 1 and 3 assert that every label fits its box). |
-| [`results/bench_s0`](results/bench_s0), [`results/bench_s1`](results/bench_s1) | Per-item **labels** and per-model summaries (`bench_summary.csv`) of `03`, `03b` and `05` (base, Wire = `DEC_R`, SFT = `D3`; quantized copies). Kits-run results are added as `results/kits_s0`, `results/kits_s1`. |
+| [`results/kits_s0`](results/kits_s0), [`results/kits_s1`](results/kits_s1) | The paper's numbers: per-item **labels** and summaries of the kits runs (`DEC_R_KIT` = Wire, `SFT_KIT` = SFT, quantized and ablated copies, `KITS/kits.json`, AuditKIT table). |
+| [`results/bench_s0`](results/bench_s0), [`results/bench_s1`](results/bench_s1) | Labels and summaries of `03`, `03b` (base) and `05` (own-loop Wire = `DEC_R`, SFT = `D3`). |
 | [`paper/`](paper/) | [`wire.pdf`](paper/wire.pdf) and its LaTeX source. |
 
 ## Reproducing

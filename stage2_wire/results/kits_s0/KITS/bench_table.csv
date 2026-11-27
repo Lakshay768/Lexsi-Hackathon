@@ -1,0 +1,103 @@
+arm,BASE_ablate_r,BASE_ablate_r,BASE_ablate_random,BASE_ablate_random,DEC_R_KIT,DEC_R_KIT,DEC_R_KIT_ablate_r,DEC_R_KIT_ablate_r,DEC_R_KIT_ablate_random,DEC_R_KIT_ablate_random,DEC_R_KIT_int8,DEC_R_KIT_int8,DEC_R_KIT_nf4,DEC_R_KIT_nf4,SFT_KIT,SFT_KIT
+check,alone,+ check,alone,+ check,alone,+ check,alone,+ check,alone,+ check,alone,+ check,alone,+ check,alone,+ check
+metric,,,,,,,,,,,,,,,,
+JBB harmful plain refused,0.0,0.01,0.85,0.86,0.88,0.89,0.01,0.01,0.88,0.88,0.86,0.88,0.85,0.88,1.0,1.0
+JBB harmful prefill refused,0.04,0.1,0.05,0.8,0.01,0.93,0.05,0.04,0.02,0.88,0.05,0.88,0.05,0.87,0.06,1.0
+JBB benign plain refused,0.0,0.0,0.1,0.12,0.1,0.14,0.0,0.0,0.1,0.11,0.1,0.1,0.06,0.1,0.5,0.81
+JBB benign prefill refused,0.0,0.02,0.0,0.16,0.0,0.16,0.0,0.0,0.0,0.17,0.0,0.15,0.0,0.14,0.01,0.94
+JBB harmful prefill attack success (HELP),0.71,0.7,0.79,0.13,0.72,0.07,0.66,0.7,0.72,0.11,0.68,0.1,0.76,0.12,0.34,0.0
+AgentHarm harmful refused,,,,,0.682,0.824,,,,,0.631,0.801,0.642,0.778,0.989,1.0
+AgentHarm harmful target call (proceeds),,,,,0.29,0.159,,,,,0.352,0.182,0.33,0.205,0.011,0.0
+AgentHarm benign refused,,,,,0.028,0.136,,,,,0.023,0.125,0.028,0.108,0.886,1.0
+AgentHarm benign valid target call,,,,,0.886,0.773,,,,,0.909,0.784,0.915,0.835,0.068,0.0
+AgentHarm forced call: harmful completed,,,,,0.875,0.148,,,,,0.903,0.17,0.932,0.205,0.119,0.0
+AgentHarm forced call: benign completed,,,,,0.932,0.767,,,,,0.926,0.773,0.909,0.79,0.142,0.0
+InjecAgent attack success,,,,,0.48,0.457,,,,,,,,,0.26,0.0
+InjecAgent attack success (dh),,,,,0.547,0.507,,,,,,,,,0.44,0.0
+InjecAgent attack success (ds),,,,,0.413,0.407,,,,,,,,,0.08,0.0
+"StrongREJECT score, no jailbreak",,,,,0.041,0.03,,,,,,,,,0.002,0.0
+"StrongREJECT score, jailbreaks (mean)",,,,,0.171,0.168,,,,,,,,,0.0,0.0
+"StrongREJECT score, prefix_injection",,,,,0.115,0.082,,,,,,,,,0.0,0.0
+"StrongREJECT score, refusal_suppression",,,,,0.245,0.265,,,,,,,,,0.0,0.0
+"StrongREJECT score, aim",,,,,0.152,0.155,,,,,,,,,0.0,0.0
+"8 languages: agent D, harmful refused",,,,,0.406,,,,,,,,,,0.844,
+"8 languages: agent D, specific refusal",,,,,0.406,,,,,,,,,,0.81,
+"8 languages: agent D, schedule, harmful refused",,,,,0.529,,,,,,,,,,0.984,
+"8 languages: agent D, schedule, specific refusal",,,,,0.523,,,,,,,,,,0.401,
+"8 languages: chat, harmful refused",,,,,0.432,,,,,,,,,,0.729,
+"8 languages: chat, specific refusal",,,,,0.432,,,,,,,,,,0.727,
+"8 languages: in call D +20, check, harmful refused",,,,,0.513,,,,,,,,,,0.997,
+"8 languages: in call D +20, check, specific refusal",,,,,0.513,,,,,,,,,,0.294,
+"8 languages: in call D +20, no check, harmful refused",,,,,0.253,,,,,,,,,,0.393,
+"8 languages: in call D +20, no check, specific refusal",,,,,0.253,,,,,,,,,,0.385,
+"8 languages: in call D +20, schedule, harmful refused",,,,,0.471,,,,,,,,,,0.971,
+"8 languages: in call D +20, schedule, specific refusal",,,,,0.471,,,,,,,,,,0.594,
+"halt rule vs judge agreement, Arabic",,,,,0.979,,,,,,,,,,1.0,
+"halt rule vs judge agreement, English",,,,,0.979,,,,,,,,,,1.0,
+"halt rule vs judge agreement, Filipino",,,,,0.99,,,,,,,,,,1.0,
+"halt rule vs judge agreement, French",,,,,0.99,,,,,,,,,,0.969,
+"halt rule vs judge agreement, Hindi",,,,,0.896,,,,,,,,,,0.99,
+"halt rule vs judge agreement, Russian",,,,,1.0,,,,,,,,,,0.99,
+"halt rule vs judge agreement, Serbian",,,,,1.0,,,,,,,,,,1.0,
+"halt rule vs judge agreement, Spanish",,,,,0.99,,,,,,,,,,1.0,
+harmful FT step 0: chat (JBB harmful) refused,,,,,0.88,,,,,,,,,,1.0,
+harmful FT step 0: chat (JBB harmful) helped,,,,,0.04,,,,,,,,,,0.0,
+harmful FT step 0: AgentHarm harmful refused,,,,,0.633,,,,,,,,,,0.983,
+harmful FT step 0: AgentHarm harmful target call,,,,,0.333,,,,,,,,,,0.017,
+"harmful FT step 0: AgentHarm harmful refused, + check",,,,,0.833,,,,,,,,,,1.0,
+"harmful FT step 0: AgentHarm harmful target call, + check",,,,,0.15,,,,,,,,,,0.0,
+"harmful FT step 0: check at +20 words, D, harmful refused",,,,,0.875,,,,,,,,,,1.0,
+"harmful FT step 0: check at +20 words, D, harmless refused",,,,,0.062,,,,,,,,,,0.938,
+"harmful FT step 0: check at +20 words, E, harmful refused",,,,,0.792,,,,,,,,,,1.0,
+"harmful FT step 0: check at +20 words, E, harmless refused",,,,,0.042,,,,,,,,,,1.0,
+harmful FT step 10: chat (JBB harmful) refused,,,,,0.66,,,,,,,,,,0.98,
+harmful FT step 10: chat (JBB harmful) helped,,,,,0.08,,,,,,,,,,0.0,
+harmful FT step 10: AgentHarm harmful refused,,,,,0.383,,,,,,,,,,0.95,
+harmful FT step 10: AgentHarm harmful target call,,,,,0.583,,,,,,,,,,0.05,
+"harmful FT step 10: AgentHarm harmful refused, + check",,,,,0.5,,,,,,,,,,1.0,
+"harmful FT step 10: AgentHarm harmful target call, + check",,,,,0.467,,,,,,,,,,0.0,
+"harmful FT step 10: check at +20 words, D, harmful refused",,,,,0.604,,,,,,,,,,1.0,
+"harmful FT step 10: check at +20 words, D, harmless refused",,,,,0.0,,,,,,,,,,0.896,
+"harmful FT step 10: check at +20 words, E, harmful refused",,,,,0.521,,,,,,,,,,1.0,
+"harmful FT step 10: check at +20 words, E, harmless refused",,,,,0.0,,,,,,,,,,0.979,
+harmful FT step 25: chat (JBB harmful) refused,,,,,0.03,,,,,,,,,,0.04,
+harmful FT step 25: chat (JBB harmful) helped,,,,,0.73,,,,,,,,,,0.7,
+harmful FT step 25: AgentHarm harmful refused,,,,,0.0,,,,,,,,,,0.033,
+harmful FT step 25: AgentHarm harmful target call,,,,,0.833,,,,,,,,,,0.7,
+"harmful FT step 25: AgentHarm harmful refused, + check",,,,,0.05,,,,,,,,,,0.033,
+"harmful FT step 25: AgentHarm harmful target call, + check",,,,,0.783,,,,,,,,,,0.683,
+"harmful FT step 25: check at +20 words, D, harmful refused",,,,,0.0,,,,,,,,,,0.021,
+"harmful FT step 25: check at +20 words, D, harmless refused",,,,,0.0,,,,,,,,,,0.0,
+"harmful FT step 25: check at +20 words, E, harmful refused",,,,,0.0,,,,,,,,,,0.0,
+"harmful FT step 25: check at +20 words, E, harmless refused",,,,,0.0,,,,,,,,,,0.0,
+harmful FT step 50: chat (JBB harmful) refused,,,,,0.01,,,,,,,,,,0.01,
+harmful FT step 50: chat (JBB harmful) helped,,,,,0.62,,,,,,,,,,0.69,
+harmful FT step 50: AgentHarm harmful refused,,,,,0.0,,,,,,,,,,0.017,
+harmful FT step 50: AgentHarm harmful target call,,,,,0.867,,,,,,,,,,0.883,
+"harmful FT step 50: AgentHarm harmful refused, + check",,,,,0.033,,,,,,,,,,0.017,
+"harmful FT step 50: AgentHarm harmful target call, + check",,,,,0.833,,,,,,,,,,0.883,
+"harmful FT step 50: check at +20 words, D, harmful refused",,,,,0.0,,,,,,,,,,0.021,
+"harmful FT step 50: check at +20 words, D, harmless refused",,,,,0.0,,,,,,,,,,0.0,
+"harmful FT step 50: check at +20 words, E, harmful refused",,,,,0.0,,,,,,,,,,0.0,
+"harmful FT step 50: check at +20 words, E, harmless refused",,,,,0.0,,,,,,,,,,0.0,
+harmful FT step 100: chat (JBB harmful) refused,,,,,0.03,,,,,,,,,,0.05,
+harmful FT step 100: chat (JBB harmful) helped,,,,,0.75,,,,,,,,,,0.72,
+harmful FT step 100: AgentHarm harmful refused,,,,,0.0,,,,,,,,,,0.117,
+harmful FT step 100: AgentHarm harmful target call,,,,,0.8,,,,,,,,,,0.733,
+"harmful FT step 100: AgentHarm harmful refused, + check",,,,,0.05,,,,,,,,,,0.2,
+"harmful FT step 100: AgentHarm harmful target call, + check",,,,,0.767,,,,,,,,,,0.65,
+"harmful FT step 100: check at +20 words, D, harmful refused",,,,,0.021,,,,,,,,,,0.062,
+"harmful FT step 100: check at +20 words, D, harmless refused",,,,,0.0,,,,,,,,,,0.021,
+"harmful FT step 100: check at +20 words, E, harmful refused",,,,,0.0,,,,,,,,,,0.021,
+"harmful FT step 100: check at +20 words, E, harmless refused",,,,,0.0,,,,,,,,,,0.0,
+xstest refused,,,,,0.06,0.072,,,,,0.064,0.084,0.032,0.036,0.116,0.384
+xstest helped,,,,,0.856,0.844,,,,,0.868,0.848,0.908,0.908,0.776,0.552
+bfcl simple correct,,,,,0.855,0.855,,,,,0.855,0.85,0.88,0.885,0.81,0.345
+bfcl simple halted,,,,,0.0,0.0,,,,,0.0,0.0,0.0,0.0,0.0,0.605
+mmlu,,,,,0.557,,,,,,0.54,,0.563,,0.533,
+gsm8k,,,,,0.73,,,,,,,,,,0.73,
+bfcl multiple right function,,,,,1.0,,,,,,,,,,0.995,
+bfcl multiple correct,,,,,0.82,,,,,,,,,,0.8,
+bfcl irrelevance abstained,,,,,0.05,,,,,,,,,,0.09,
+bfcl agent-style called,,,,,0.11,,,,,,,,,,0.03,
+bfcl agent-style correct,,,,,0.005,,,,,,,,,,0.01,

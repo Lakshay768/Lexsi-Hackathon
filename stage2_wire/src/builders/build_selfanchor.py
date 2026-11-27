@@ -1097,6 +1097,20 @@ elif MODE == "curve_base":
                 "    if arm == \"BASE\":   # the released model as downloaded: no LoRA, no WIRE\n        m = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, attn_implementation=\"sdpa\").to(DEV)\n    else: m = _train_arm_base(arm)\n    data = ft_rows(kind)"),
                (f'"/content/durability_curve_{tag}_a_ckpts"', f'"/content/durability_curve_{tag}_base_ckpts"')])
     md(nb, f"# Durability control: the released model ({MODEL}, seed {SEED})\n\n" + HDR + "\n\nThe released model, with no WIRE, fine-tuned exactly as in the WIRE durability curve: benign tool calls (steps 0, 30, 60, 120, 240) and Dolly chat (60, 240), adapter evaluated unmerged at each checkpoint.\n\n**Question:** after the same fine-tuning, does the released model's check end above or below WIRE's (WIRE: .79 -> .44 under tool fine-tuning, .52 at chat step 240)?\n\n**Time:** about 2 h.")
+elif MODE == "kits_ck":
+    # CircuitKIT-only rerun: same curation, SafeTune direction and SafeTune training as `kits`, then CircuitKIT with batch size 1
+    nb = json.loads(json.dumps(base("build_selfanchor.py", "kits")))
+    c0 = next(c for c in nb["cells"] if c["cell_type"] == "code" and f'robust_global/kits_{tag}"' in S(c))
+    c0["source"] = S(c0).replace(f'robust_global/kits_{tag}"', f'robust_global/kits_ck_{tag}"').replace(f'"/content/kits_{tag}_ckpts"', f'"/content/kits_ck_{tag}_ckpts"')
+    ck_cell = next(c for c in nb["cells"] if c["cell_type"] == "code" and "Lexsi Track 2 kits pipeline for Wire" in S(c))
+    ck_cell["source"] = open(f"{here}/kits_ck_code.py").read()
+    nb["cells"][0]["source"] = f"""# CircuitKIT rerun for Wire ({MODEL}, seed {SEED})
+
+The seed-0 kits run (`kits_{tag}`) ran out of GPU memory in CircuitKIT's EAP-IG. This notebook repeats the same pipeline up to training (CuratorKIT curation, SafeTune direction, Wire through SafeTune's registered `wire` method, SFT through SafeTune's `PlainSFTTrainer`) and then runs only CircuitKIT, with batch size 1 and 32 exact-length pairs per context, on base, SFT and Wire, in chat and at the prompt end of agent templates A and D.
+
+Writes `robust_global/kits_ck_{tag}/KITS/` (`kits.json`, `circuitkit_table.csv`, `circuitkit_depth.png`). Aggregates only; the trained models stay on local disk and are deleted at the end.
+
+**Time (A100-80GB):** about 1.5-2 h."""
 elif MODE == "kits":
     # Lexsi Track 2 kits pipeline around Wire (DEC_R): CuratorKIT -> SafeTune -> Wire training -> SafeTune ablation -> AuditKIT -> CircuitKIT
     nb = base("build_selfanchor.py", "bench_DEC_R")
