@@ -52,7 +52,7 @@ Every notebook starts with a header cell (purpose, hypothesis, method, kits, inp
 | Path | Contents |
 |---|---|
 | [`src/builders/`](src/builders/) | The generators that write the notebooks (see [`src/builders/README.md`](src/builders/README.md)). `bench_code.py` = the benchmarks and the serving loop with the check; `kits_code.py` = the kits pipeline; `build_selfanchor.py` = the builder for `01`–`05`. |
-| [`src/figures/`](src/figures/) | Scripts for Figures 1 and 2 (Figure 1 asserts that every label fits its box). |
+| [`src/figures/`](src/figures/) | Scripts for Figures 1–3 (Figures 1 and 3 assert that every label fits its box). |
 | [`results/bench_s0`](results/bench_s0), [`results/bench_s1`](results/bench_s1) | Per-item **labels** and per-model summaries (`bench_summary.csv`) of `03`, `03b` and `05` (base, Wire = `DEC_R`, SFT = `D3`; quantized copies). Kits-run results are added as `results/kits_s0`, `results/kits_s1`. |
 | [`paper/`](paper/) | [`wire.pdf`](paper/wire.pdf) and its LaTeX source. |
 
