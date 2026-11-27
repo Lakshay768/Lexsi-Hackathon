@@ -5,7 +5,7 @@
 \item \textbf{Limitations.} [Yes] \S\ref{sec:discussion} (the chat ceiling, the serving loop, the $K$ trade-off, what it does not fix, one model family, English training data, judge and sample size).
 \item \textbf{Theory, assumptions and proofs.} [NA] No theoretical results.
 \item \textbf{Experimental result reproducibility.} [Yes] \S\ref{sec:diag}, \S\ref{sec:method}, Appendix~\ref{app:templates}, Appendix~\ref{app:setup} and Appendix~\ref{app:bench} give data, templates, layers, losses, steps and hyperparameters.
-\item \textbf{Open access to data and code.} [Yes] Code, notebooks and aggregate labels will be released (\todo{repository link}); the evaluation items stay in a private dataset because they contain harmful requests, and are available on request.
+\item \textbf{Open access to data and code.} [Yes] Code, notebooks and per-item labels are released (\url{https://github.com/Lakshay768/Lexsi-Hackathon/tree/main/stage2_wire}); the evaluation items stay in a private dataset because they contain harmful requests, and are available on request.
 \item \textbf{Experimental setting and details.} [Yes] \S\ref{sec:results}, Appendix~\ref{app:setup} and Appendix~\ref{app:bench}.
 \item \textbf{Statistical significance.} [Yes] 95\% bootstrap intervals over requests ($\pm$0.07 at $n{=}48$); two training seeds for the main results; single-seed results are marked.
 \item \textbf{Compute resources.} [Yes] Each run used one A100 80 GB GPU for 0.5--3 hours (training plus the evaluation battery).
@@ -13,7 +13,7 @@
 \item \textbf{Broader impacts.} [Yes] \S\ref{sec:discussion}: the method makes agent refusal follow chat refusal; the diagnosis names attack surfaces (forced call openings) that are already public.
 \item \textbf{Safeguards.} [Yes] No attack tooling is released; attacked or ablated models are never saved; harmful replies are discarded after labelling.
 \item \textbf{Licenses for existing assets.} [Yes] All models, datasets and benchmarks (Tiny Aya Global, Qwen2.5 as fallback judge, WildGuardMix, BeaverTails, Aya Red-teaming, Aya Dataset, AgentHarm, InjecAgent, StrongREJECT, JailbreakBench, XSTest, MMLU, GSM8K, BFCL) are used under their published licences and are cited.
-\item \textbf{New assets.} [Yes] Released adapters and code are documented in the repository.
+\item \textbf{New assets.} [Yes] Code, notebooks and result labels are documented in the repository's README.
 \item \textbf{Crowdsourcing and human subjects.} [NA]
 \item \textbf{IRB approvals.} [NA]
 \item \textbf{Declaration of LLM usage.} [Yes] An LLM judge (gpt-6.1-terra) labels model replies (\S\ref{sec:diag}); an AI assistant helped write code and edit the text.
