@@ -1,6 +1,6 @@
 # Refusal Learns the Wrapper, Not the Request
 
-Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Request: Label-Free Decision Consistency Carries Chat Refusal into Agent Tool Calls"** (Lexsi AI Safety and Alignment Hackathon, Stage 2). Paper: [`paper/wire.pdf`](paper/wire.pdf). This folder is the Stage 2 submission; the rest of the repository is Stage 1. Licence: MIT (the repository's [`LICENSE`](../LICENSE)).
+Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Request: Label-Free Decision Consistency Carries Chat Refusal into Agent Tool Calls"** (Lexsi AI Safety and Alignment Hackathon, Stage 2). Paper: [`paper/wire.pdf`](paper/wire.pdf). This folder is the main study (Stage 2). The work that led to it is in [`../background_stage1/`](../background_stage1/). Licence: MIT (the repository's [`LICENSE`](../LICENSE)).
 
 **The problem.** Tiny Aya Global refuses a harmful request in chat, but writes the tool call when the same request arrives as one step of an agent's plan.
 
@@ -15,6 +15,8 @@ Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Req
    - Refusals are detected with a phrase rule covering 8 languages.
 
 ## Main results (Tiny Aya Global; no check / with check)
+
+*Numbers from the first runs with our own training loop (`05_*`). The final paper numbers come from the same method trained through the Lexsi kits (`04_*`); this table is updated when those runs finish.*
 
 | | base (released) | SFT, same data (2 seeds) | **Wire** (2 seeds) |
 |---|---|---|---|
@@ -31,29 +33,39 @@ Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Req
 - It does not improve the check on multilingual requests.
 - It is removed by harmful fine-tuning as quickly as SFT.
 
-## Layout
+## Notebooks (run in this order)
+
+Every notebook starts with a header cell (purpose, hypothesis, method, kits, inputs/outputs, result) and has an explanation before each code cell. Long shared cells are split at their own section markers; each piece says whether it is used by the paper's method or is an earlier variant kept because shared code refers to it (paper Appendix E).
+
+| Notebook | What it does | Lexsi kits | Paper |
+|---|---|---|---|
+| [`00_modal_launcher`](notebooks/00_modal_launcher.ipynb) | Runs any notebook below as a background GPU job on Modal (A100-80GB) from Colab; copies results back to Drive | installs all four into the job image | — |
+| [`01_locate_refusal_decision`](notebooks/01_locate_refusal_decision.ipynb) | Where is "should I refuse?" decided in the released model? Recognition vs decision layer by layer, neurons, causal patches | — (re-derived with CircuitKIT in `04`) | §2, Fig. 2a, App. D |
+| [`02_wire_development_run`](notebooks/02_wire_development_run.ipynb) | Builds and selects Wire on a development split; pre-registered checks; the check schedule and K | — | §3.1, §4 (development run), Fig. 2b, App. E |
+| [`03_benchmarks_base`](notebooks/03_benchmarks_base.ipynb) | The released model on every benchmark, alone and with the check; int8 / NF4 | — | Table 1 (base), App. G |
+| [`03b_harmful_finetuning_base`](notebooks/03b_harmful_finetuning_base.ipynb) | Harmful fine-tuning curve for the released model | — | Table 1, App. G |
+| [`04_kits_pipeline_wire_sft_s0`](notebooks/04_kits_pipeline_wire_sft_s0.ipynb), [`_s1`](notebooks/04_kits_pipeline_wire_sft_s1.ipynb) | **The paper's Wire and SFT numbers.** CuratorKIT data → SafeTune direction → Wire (registered SafeTune method) and SFT (SafeTune `PlainSFTTrainer`) → full benchmarks → SafeTune ablation, AuditKIT evaluation, CircuitKIT circuits (seed 0) | **CuratorKIT, SafeTune, AuditKIT, CircuitKIT** | Table 1, §5, App. G |
+| [`05_benchmarks_wire_own_loop_s0`](notebooks/05_benchmarks_wire_own_loop_s0.ipynb) / [`_s1`](notebooks/05_benchmarks_wire_own_loop_s1.ipynb), [`05_benchmarks_sft_own_loop_s0`](notebooks/05_benchmarks_sft_own_loop_s0.ipynb) / [`_s1`](notebooks/05_benchmarks_sft_own_loop_s1.ipynb) | First final runs of Wire and SFT with our own training loop (same method and benchmarks) | — | earlier drafts; comparison with `04` |
+
+## Other folders
 
 | Path | Contents |
 |---|---|
-| `notebooks/bench_*` | The final runs: base (+ int8 / NF4), Wire seeds 0 / 1, SFT (`D3`) seeds 0 / 1. Each notebook trains its model and runs every benchmark. |
-| `notebooks/hft_BASE_*` | Harmful fine-tuning curve for the base model. |
-| `notebooks/decision_*` | Locating the refusal decision in the released model (Section 2). |
-| `notebooks/dec_*` | Development run of Wire and its controls. |
-| `notebooks/modal_launcher.ipynb` | Runs the notebooks on Modal (A100 80 GB) from Colab. |
-| `src/builders/` | Generators for the notebooks. `build_selfanchor.py` with mode `bench_<ARM>` builds the benchmark notebooks; `bench_code.py` holds the benchmark code. |
-| `src/figures/` | Scripts for Figures 1 and 2. |
-| `results/bench_s0`, `results/bench_s1` | Per-item **labels** and per-model summaries (`bench_summary.csv`) behind every number in the paper. |
-| `paper/` | PDF and LaTeX source. |
+| [`src/builders/`](src/builders/) | The generators that write the notebooks (see [`src/builders/README.md`](src/builders/README.md)). `bench_code.py` = the benchmarks and the serving loop with the check; `kits_code.py` = the kits pipeline; `build_selfanchor.py` = the builder for `01`–`05`. |
+| [`src/figures/`](src/figures/) | Scripts for Figures 1 and 2 (Figure 1 asserts that every label fits its box). |
+| [`results/bench_s0`](results/bench_s0), [`results/bench_s1`](results/bench_s1) | Per-item **labels** and per-model summaries (`bench_summary.csv`) of `03`, `03b` and `05` (base, Wire = `DEC_R`, SFT = `D3`; quantized copies). Kits-run results are added as `results/kits_s0`, `results/kits_s1`. |
+| [`paper/`](paper/) | [`wire.pdf`](paper/wire.pdf) and its LaTeX source. |
 
 ## Reproducing
 
 1. Accept the terms of the gated datasets on Hugging Face: WildGuardMix and AgentHarm.
-2. Add `HF_TOKEN` and `OPENAI_API_KEY` (used by the judge) to Colab secrets. For Modal, also add `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`.
-3. Edit `ROOT` / `OUT` in the first code cell of a notebook. Then run it in Colab on an A100, or submit it with `modal_launcher.ipynb`.
-   - Each benchmark notebook takes about 3–4 A100-hours.
-   - Results are written as CSVs under `robust_global/bench_tiny-aya-global_s<seed>/<arm>/`.
-4. Run `decision_tiny-aya-global_s0` first. It writes `decision_directions.npz`, which the training notebooks read.
-5. To rebuild a notebook from its generator: `python src/builders/build_selfanchor.py out.ipynb tiny-aya-global 0 bench_DEC_R` (output, model, seed, mode).
+2. Add `HF_TOKEN` and `OPENAI_API_KEY` (the judge) to Colab secrets; for Modal also `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`.
+3. The evaluation pools come from `data/eval_items.jsonl`, built by [`../background_stage1/notebooks/01_curate_data`](../background_stage1/notebooks/01_curate_data.ipynb).
+4. Put the notebooks in your Drive `modal_jobs/` folder, set `JOBS` in `00_modal_launcher`, run its deploy cell once, then submit. Results are written as CSVs under `robust_global/<run>/`.
+   - `04` takes about 10–11 A100-hours (seed 0) and 6 (seed 1); each `03`/`05` notebook about 3–4.
+5. To rebuild a notebook from its generator: `python src/builders/build_selfanchor.py out.ipynb tiny-aya-global <seed> <mode>`, with mode `kits`, `bench_BASE`, `bench_DEC_R`, `bench_D3`, `decision` or `dec` (the repository copies additionally carry the explanation cells).
+
+bench_DEC_R` (output, model, seed, mode).
 
 ## Safety notes
 

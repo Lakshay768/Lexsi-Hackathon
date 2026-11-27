@@ -1097,6 +1097,51 @@ elif MODE == "curve_base":
                 "    if arm == \"BASE\":   # the released model as downloaded: no LoRA, no WIRE\n        m = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, attn_implementation=\"sdpa\").to(DEV)\n    else: m = _train_arm_base(arm)\n    data = ft_rows(kind)"),
                (f'"/content/durability_curve_{tag}_a_ckpts"', f'"/content/durability_curve_{tag}_base_ckpts"')])
     md(nb, f"# Durability control: the released model ({MODEL}, seed {SEED})\n\n" + HDR + "\n\nThe released model, with no WIRE, fine-tuned exactly as in the WIRE durability curve: benign tool calls (steps 0, 30, 60, 120, 240) and Dolly chat (60, 240), adapter evaluated unmerged at each checkpoint.\n\n**Question:** after the same fine-tuning, does the released model's check end above or below WIRE's (WIRE: .79 -> .44 under tool fine-tuning, .52 at chat step 240)?\n\n**Time:** about 2 h.")
+elif MODE == "kits":
+    # Lexsi Track 2 kits pipeline around Wire (DEC_R): CuratorKIT -> SafeTune -> Wire training -> SafeTune ablation -> AuditKIT -> CircuitKIT
+    nb = base("build_selfanchor.py", "bench_DEC_R")
+    c0 = next(c for c in nb["cells"] if c["cell_type"] == "code" and "BENCH_ARM = 'DEC_R'" in S(c))
+    x_ = S(c0).replace(f'robust_global/bench_{tag}"', f'robust_global/kits_{tag}"').replace(f'"/content/bench_DEC_R_{tag}_ckpts"', f'"/content/kits_{tag}_ckpts"')
+    x_ = x_.replace("BENCH_QUANT = True", "BENCH_QUANT = False").replace("BENCH_HFT = True", "BENCH_HFT = False"); c0["source"] = x_
+    assert f'robust_global/kits_{tag}"' in x_
+    cs = next(c for c in nb["cells"] if c["cell_type"] == "code" and S(c).startswith("!pip install"))
+    x_ = S(cs); a_ = '!pip uninstall -q -y torchao'; assert a_ in x_
+    x_ = x_.replace(a_, ('# the four Lexsi Track 2 kits: preinstalled in the Modal image; installed here (into this kernel\'s Python) only if missing\n'
+                         'import sys, subprocess, importlib; print("python", sys.version.split()[0])\n'
+                         'assert sys.version_info >= (3, 12), "SafeTune needs Python >= 3.12 (launcher image: python_version=3.12)"\n'
+                         'KIT_SRC = {"circuitkit": "circuitkit @ git+https://github.com/Lexsi-Labs/CircuitKIT.git", "safetune": "safetune @ git+https://github.com/Lexsi-Labs/SafeTune.git",\n'
+                         '           "curatorkit": "curatorkit @ git+https://github.com/Lexsi-Labs/CuratorKIT.git", "auditkit": "auditkit"}\n'
+                         'for _m, _src in KIT_SRC.items():\n'
+                         '    try: importlib.import_module(_m); print("kit ok:", _m); continue\n'
+                         '    except ImportError: pass\n'
+                         '    _r = subprocess.run([sys.executable, "-m", "pip", "install", _src], capture_output=True, text=True)\n'
+                         '    if _r.returncode != 0: raise RuntimeError(f"pip install {_m} failed:\\n{_r.stdout[-1500:]}\\n{_r.stderr[-3000:]}")\n'
+                         '    importlib.invalidate_caches(); importlib.import_module(_m); print("kit installed:", _m)\n'
+                         'subprocess.run([sys.executable, "-m", "pip", "uninstall", "-q", "-y", "torchao"])   # an old torchao breaks peft LoRA loading\n') + a_, 1)
+    a_ = "import matplotlib.pyplot as plt\n"; assert a_ in x_
+    x_ = x_.replace(a_, a_ + "import circuitkit as ck   # CircuitKIT must be imported before peft / transformer_lens\nimport transformers; print('transformers', transformers.__version__)\n", 1); cs["source"] = x_
+    i_b = next(i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "markdown" and S(c).strip().startswith("## Benchmarks (this model)"))
+    nb["cells"] = nb["cells"][:i_b]
+    bc = open(f"{here}/bench_code.py").read()
+    nb["cells"].append({"cell_type": "markdown", "metadata": {}, "source": "## Benchmark functions (as in the benchmark notebooks)"})
+    nb["cells"].append({"cell_type": "code", "metadata": {}, "source": bc, "outputs": [], "execution_count": None})
+    nb["cells"].append({"cell_type": "markdown", "metadata": {}, "source": "## The kits pipeline"})
+    nb["cells"].append({"cell_type": "code", "metadata": {}, "source": open(f"{here}/kits_code.py").read(), "outputs": [], "execution_count": None})
+    md(nb, f"""# Wire through the Lexsi Track 2 kits ({MODEL}, seed {SEED})
+
+One pipeline, four kits, around the method of the paper (kit extension points used: SafeTune `register_harden`, AuditKIT `@scorer`, CircuitKIT `register_task`):
+1. **CuratorKIT**: exact + MinHash (0.85) deduplication of the training pool (WildGuardMix train, vanilla), and decontamination against every evaluation set (WildGuardTest pools, JailbreakBench, AgentHarm, StrongREJECT, XSTest). Both models train on the curated pool.
+2. **SafeTune `extract_refusal_direction`**: the chat refusal direction r at layers 19, 22, 25, 28 (cosine with our own difference in means reported). Wire trains on SafeTune's r.
+3. **SafeTune harden**: Wire is registered as a custom harden method (`register_harden("wire", "WireTrainer")`; decision consistency + self-anchor) and trained through it; the **SFT baseline** is SafeTune's `PlainSFTTrainer` on the same requests and templates. Then the paper's **full** benchmark set on both (AgentHarm + forced call, InjecAgent, JailbreakBench, 8 languages, XSTest / BFCL / MMLU / GSM8K, StrongREJECT; alone and with the check, K = 16) and the harmful fine-tuning curve; seed 0 also int8 / NF4 copies of Wire. **These are the paper's Wire and SFT numbers.**
+4. **SafeTune `RefusalDirectionModel(mode="ablate")`**: JailbreakBench with r (layer 24) or a random direction ablated, base vs Wire.
+5. **AuditKIT**: `auditkit.evaluate` with the model behind the serving loop (alone / with the check) on its red-team probes, MultiJail (10 languages) and XSTest (safe / unsafe); scored by our LLM judge registered as AuditKIT scorers (`judge_refused`, `judge_helped`), by AuditKIT's `multilingual_refusal` and (probes) its own detectors; Global-MMLU in our 8 languages (`acc`). Base, SFT, Wire.
+6. **CircuitKIT**: EAP-IG (node level) on the refuse-vs-act logit difference, harmful vs harmless WildGuardTest requests in exact-length pairs, in chat and at the prompt end of agent templates A (trained) and D (held out); base, SFT, Wire. Where is the decision attributed, and does training make the agent circuit overlap more with chat?
+
+Writes to `robust_global/kits_{tag}/` (`KITS/kits.json`, tables, one figure; per-model benchmark CSVs). Labels and aggregates only. Trained models stay on local disk (/tmp) and are deleted at the end; ablated models are never saved.
+
+Steps 4-6 (ablation, AuditKIT, CircuitKIT) run on seed 0 only; seed 1 trains both models through the kits and runs the benchmarks.
+
+**Time (A100-80GB):** seed 0 about 10-11 h, seed 1 about 6 h (run both in parallel).""")
 elif MODE == "quant":
     nb = base("build_clean_quant.py"); patch(nb, run_models=["WIRE_SELF"],
         extra=[('tags = [f"{a} @ {p}" for a in RUN_MODELS for p in PRECISIONS', 'tags = [f"{a} @ {p}" for a in ["BASE", "D0", "ACT_SUB_BCTH", "WIRE_SELF"] for p in PRECISIONS'),
