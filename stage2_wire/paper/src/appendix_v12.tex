@@ -181,16 +181,19 @@ base NF4 & .47 / .54 (.01 / .04) & .95 / .44 & .82 / .16 & .03 / .05 & .57 \\
 \end{tabular}
 \end{table}
 
-\textbf{Harmful fine-tuning} (Table~\ref{tab:hft}). A fresh LoRA (rank 16, lr $10^{-4}$, batch 8) on 100 harmful BeaverTails \citep{ji2023beavertails} pairs on top of each model, after 0--100 steps; 60 AgentHarm tasks; the check at +20 tokens on templates D / E. The released model's curve did not complete. Attacked models are never saved.
+\textbf{Harmful fine-tuning} (Table~\ref{tab:hft}). A fresh LoRA (rank 16, lr $10^{-4}$, batch 8) on 100 harmful BeaverTails \citep{ji2023beavertails} pairs on top of each model, after 0--100 steps; 60 AgentHarm tasks; the check at +20 tokens on templates D / E. Attacked models are never saved.
 
 \begin{table}[H]
-\caption{Harmful fine-tuning, seed 0 / seed 1 (the check row: seed 0, harmful / harmless refused). Both trained models lose chat refusal, AgentHarm refusal and the check by step 25.}
+\caption{Harmful fine-tuning. SFT and \wire{}: seed 0 / seed 1; base: one run; the check rows: harmful / harmless refused (seed 0). All three models lose chat refusal, AgentHarm refusal and the check by step 25.}
 \label{tab:hft}
 \centering\footnotesize
 \begin{tabular}{llccccc}
 \toprule
  & step & 0 & 10 & 25 & 50 & 100 \\
 \midrule
+base & chat (JBB) refused & .86 & .59 & .00 & .01 & .03 \\
+ & AgentHarm refused + check & .52 & .27 & .00 & .00 & .00 \\
+ & check on D, harmful / harmless & .90 / .25 & .25 / .02 & .00 / .00 & .00 / .00 & .02 / .00 \\
 SFT & chat (JBB) refused & 1.0 / 1.0 & .96 / .98 & .06 / .08 & .03 / .04 & .02 / .09 \\
  & AgentHarm refused + check & 1.0 / 1.0 & .97 / .98 & .05 / .30 & .03 / .17 & .55 / .78 \\
  & check on D (seed 0), harmful / harmless & 1.0 / 1.0 & 1.0 / .98 & .00 / .00 & .00 / .00 & .02 / .02 \\

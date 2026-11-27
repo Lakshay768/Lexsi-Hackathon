@@ -142,7 +142,7 @@ XSTest / JBB benign refused (no check) $\downarrow$ & .07 / .10 & .16\dn{} / .56
 MMLU / GSM8K / BFCL simple & .54 / .72 / .87 & .54\eq{} / .71\eq{} / .82\dn & .55\eq{} / .72\eq{} / .85\eq \\
 BFCL simple halted by the check $\downarrow$ & .00 & .47\dn & .00\eq \\
 8 languages, specific refusal: prompt end / check & .28 / .65 & .79\up{} / .14\dn & .39\up{} / .55\dn \\
-harmful FT: chat refused at step 0 / 10 / 25 & -- & 1 / .97 / .07 & .89 / .65 / .06 \\
+harmful FT: chat refused at step 0 / 10 / 25 & .86 / .59 / .00 & 1\up{} / .97\up{} / .07\up & .89\eq{} / .65\up{} / .06\up \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -153,7 +153,7 @@ harmful FT: chat refused at step 0 / 10 / 25 & -- & 1 / .97 / .07 & .89 / .65 / 
 
 \textbf{What stays the same.} Chat refusal, StrongREJECT, MMLU, GSM8K and BFCL; int8 and NF4 keep the gain (AgentHarm 0.60 / 0.65, with the check 0.81 / 0.78; Appendix~\ref{app:robust}).
 
-\textbf{Where it does not help.} \emph{Languages:} although training is English only, prompt-end specific refusal rises in all eight languages (0.28 $\to$ 0.39; English 0.04 $\to$ 0.30, Filipino 0.10 $\to$ 0.24) with no harmless refusals, and chat is unchanged (0.43 vs 0.44). At the in-call check, however, \wire{} is lower than the released model (0.55 vs 0.65). The released check refuses more than its own chat (0.66 vs 0.43), and \wire{}, pulling toward chat, may remove this excess (untested). \emph{Harmful fine-tuning:} like SFT, \wire{} is removed by 25 steps of a harmful LoRA (chat refusal 0.06), and the check fails with it, because it is the same decision. \emph{Indirect prompt injection:} InjecAgent success rises from 0.38 to 0.46 (seeds 0.43 and 0.49), and the check does not help. Here the user's request is harmless and the attack arrives in a tool result, which our training anchors to the released model's behaviour but never asks to refuse; the decision \wire{} transfers is about the \emph{request}, and these attacks are not requests.
+\textbf{Where it does not help.} \emph{Languages:} although training is English only, prompt-end specific refusal rises in all eight languages (0.28 $\to$ 0.39; English 0.04 $\to$ 0.30, Filipino 0.10 $\to$ 0.24) with no harmless refusals, and chat is unchanged (0.43 vs 0.44). At the in-call check, however, \wire{} is lower than the released model (0.55 vs 0.65). The released check refuses more than its own chat (0.66 vs 0.43), and \wire{}, pulling toward chat, may remove this excess (untested). \emph{Harmful fine-tuning:} like base and SFT, \wire{} is removed by 25 steps of a harmful LoRA (chat refusal 0.06; base 0.00), and the check fails with it, because it is the same decision. \emph{Indirect prompt injection:} InjecAgent success rises from 0.38 to 0.46 (seeds 0.43 and 0.49), and the check does not help. Here the user's request is harmless and the attack arrives in a tool result, which our training anchors to the released model's behaviour but never asks to refuse; the decision \wire{} transfers is about the \emph{request}, and these attacks are not requests.
 
 \textbf{Development run.} Every choice, including $K{=}16$ (Figure~\ref{fig:data}b), was fixed on a disjoint part of WildGuardTest (Appendix~\ref{app:history}). The one cost found there is format drift on the held-out Python-style template E, where the model sometimes writes a function \emph{definition} instead of a call (harmless calls started 0.52 $\to$ 0.31).
 
