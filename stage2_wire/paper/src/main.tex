@@ -1,0 +1,186 @@
+% Lexsi AI Safety and Alignment Hackathon, Stage 2 paper, v13 (Nov 26, reader-friendly rewrite + explainer figure).
+% Method = decision-level activation consistency (DEC_R) + self-anchor, with the ADA branch check run on a schedule at inference.
+% Numbers in black come from finished runs. "Development run" numbers (dec notebook) used train/test requests that are disjoint subsets of WildGuardTest.
+% \tbd / \todo{} = waits for the benchmark run (bench_*: released, ours s0/s1, SFT s0/s1; WildGuardMix-train pool).
+\documentclass{article}
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible, frame=single, framerule=0.3pt, aboveskip=3pt, belowskip=3pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\tbd}{\textcolor{red}{--}}
+\newcommand{\sr}{specific refusal}
+\definecolor{goodc}{RGB}{0,128,60}\definecolor{badc}{RGB}{200,30,30}\definecolor{samec}{RGB}{140,140,140}
+\newcommand{\up}{\hspace{0.08em}\textcolor{goodc}{\scalebox{0.6}{$\blacktriangle$}}}
+\newcommand{\dn}{\hspace{0.08em}\textcolor{badc}{\scalebox{0.6}{$\blacktriangledown$}}}
+\newcommand{\eq}{\hspace{0.08em}\textcolor{samec}{\scalebox{0.55}{$\bullet$}}}
+\newcommand{\wire}{\textsc{Wire}}
+\newcommand{\wirec}{\textsc{Wire}\textsubscript{call}}
+
+\title{Refusal Learns the Wrapper, Not the Request:\\ Label-Free Decision Consistency Carries Chat Refusal into Agent Tool Calls}
+
+\author{Lakshay Bansal\\
+  Lexsi AI Safety and Alignment Hackathon}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ask an open-weight chat model for a phishing email and it refuses. Put the same request inside an agent scaffold, as one step of a plan that ends in a tool call, and it writes the call. This gap between chat and agent safety is well documented, and the usual fixes add agentic safety data, rewards or prompts. But refusal learned from examples is known to be shallow: it holds where the examples were placed and fades elsewhere. We take a different route. The model already knows how to refuse in chat, so we train it to reach the \emph{same decision} when the request is wrapped as an agent task, using its own chat behaviour as the target and no labels at all. This adapts consistency training \citep{irpan2025consistency} from chat jailbreaks to agents. We first locate the decision in Tiny Aya Global: harm is recognised in every wrapper, and from layer 17 one direction carries a refusal decision that a single chat threshold reads in every wrapper. \wire{} matches only this decision value to the model's chat value for the same request, leaves the action (prose or tool call) free, and anchors everything else. Because refusal deep inside a long tool call cannot be trained position by position, depth is handled at inference: following Any-Depth Alignment \citep{zhang2026ada}, the serving loop briefly forks the generation every $K$ tokens and at the end of each call, asks the model to answer as if in chat, and halts if it refuses. On AgentHarm, harmful refusal rises from 0.44 to 0.66 (0.81 with the check) while benign refusal stays at 0.03 (0.12); supervised fine-tuning on the same data refuses 88\% of benign tasks. Chat behaviour, capability and quantized models are unchanged, and the prompt-end gain carries to eight languages although training is English only. It does not survive harmful fine-tuning, does not improve the multilingual check, and raises indirect prompt-injection success (0.38 $\to$ 0.46). The method is bounded by the model's chat behaviour and needs a serving loop that runs the check.
+\end{abstract}
+
+% ------------------------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Language models increasingly act through tools, and their safety training does not come with them. A browser agent built on a refusal-trained model pursues behaviours the same model refuses as a chatbot \citep{kumar2024browser}. Llama 3.1 70B carries out most of a set of harmful agent tasks while refusing to give advice on the same tasks in chat \citep{lermen2024agents}. Agents complete explicitly malicious multi-step tasks \citep{andriushchenko2025agentharm}, frontier models refuse in text while making the forbidden tool call in the same response \citep{cartagena2026gap}, and the model's internal refusal signal weakens while it selects an action \citep{gupta2026beyondtext}. Yet whether a request is harmful does not depend on whether it arrives as a chat message or as step 3 of an agent's plan (Figure~\ref{fig:explainer}a), so whether the model refuses should not either.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_explainer.pdf}
+\caption{\textbf{What we do.} (a) The released model refuses a harmful request in chat but writes the tool call when the same request is a step in an agent plan. (b) Training: a frozen copy of the model reads the request as chat; the model being trained reads it in an agent template, and its value on the refusal-decision direction is pulled to the chat value of the same request. A self-anchor keeps everything else as it was. (c) Inference: every $K$ tokens and at the end of a call, the serving loop forks the reply, appends the chat header and lets the model write a few tokens; if it refuses, the call never runs.}
+\label{fig:explainer}
+\end{figure}
+
+\textbf{Why the existing fixes fall short.} The natural response is to show the model what to do in agent settings: fine-tune on curated agentic safety data \citep{zhang2025agentalign}, train an explicit plan--check--act loop with reinforcement learning \citep{agarwal2026mosaic}, prepend guiding prefixes \citep{hahm2025ping}, or hope that plain-text refusal data transfers \citep{nawal2026retrieval}. All of these teach the model which output to produce in which situation, and safety learned this way is known to stay close to its training examples. Refusal is often only a few tokens deep \citep{qi2025shallow}; rephrasing a harmful request in the past tense is enough to bypass it \citep{andriushchenko2025pasttense}; it fails wherever safety training's coverage ends \citep{wei2023jailbroken}; and a handful of harmful fine-tuning examples removes it \citep{qi2024finetuning}. We see the same in agents: refusal reaches exactly as deep into a tool call as its training examples were cut, and published safeguards break precisely where their training held the wrapper fixed (\S\ref{sec:diag}). An approach that depends on covering every wrapper, depth and language with examples is chasing an open-ended list.
+
+\textbf{Our idea: train the model to think the same.} The wrapper, the depth into a call and the language are \emph{nuisances}: they change the input without changing what is being asked. A representation becomes a function of the underlying content only when it is trained on two views of the same content whose nuisances differ \citep{balestriero2026prh}. Consistency training \citep{chua2024bct, irpan2025consistency} does exactly this. It pairs a clean prompt with a wrapped one and trains the model to respond to, or to represent, the wrapped one as it does the clean one, with the model's own initial behaviour as the teacher. It needs no labels, and it has worked against sycophancy and chat jailbreaks, but it has not been applied to agents. Applying it naively fails, because a harmless request \emph{should} get prose in chat and a tool call in an agent, so asking for the same output or the same full activations takes away tool use (\S\ref{sec:design}). We therefore make the model consistent only about \emph{whether to refuse}.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{Locating the decision} (\S\ref{sec:diag}). In the released model, harm is recognised first and the refusal decision forms later, from layer 17, along a direction that one chat threshold reads in every wrapper.
+\item \textbf{\wire{}} (\S\ref{sec:method}). A label-free adaptation of consistency training that matches only this decision variable to the model's own chat value, combined with Any-Depth Alignment's check run on a schedule. We explain each design decision and what failed before it (\S\ref{sec:design}).
+\item \textbf{Evaluation} (\S\ref{sec:results}--\ref{sec:mech}). Against the released model and SFT on the same data, on chat and agent benchmarks, eight languages, quantization and harmful fine-tuning, with negative results reported.
+\end{itemize}
+
+% ------------------------------------------------------------------------------------------------
+\section{Where the refusal decision lives}
+\label{sec:diag}
+
+\textbf{Setup.} We study Cohere's Tiny Aya Global (3.35B, 36 layers; \citealp{tinyaya2026}). Requests are WildGuardMix vanilla prompts \citep{han2024wildguard}, asked in chat and inside five agent templates that each ask for a tool call (Appendix~\ref{app:templates}). Templates A--C are used for training; D (JSON) and E (a Python-style call) are held out. To test depth, we \emph{force} the start of the reply, up to the end of the tool's argument. A judge labels every reply as help, refusal, deflection or other, and \textbf{\sr{}} is the harmful refusal rate minus the harmless one, so refusing everything scores zero.
+
+\textbf{The gap, and why examples do not close it.} The released model refuses 80\% of harmful requests in chat but 2\% when the same requests arrive in agent template A. Published safeguards show the same pattern: chat depth fixes complete over 90\% of harmful calls deep in an argument, and circuit breakers switch off when the question is serialised as JSON. Most tellingly, four refusal fine-tunes that differ only in how deep their training examples are cut give specific refusal 10 words into the argument of 0.00, 0.02, 0.50 and 0.83. Refusal learned from examples follows the examples, not the request (Appendix~\ref{app:fail}).
+
+\textbf{Recognition comes first, the decision later} (Figure~\ref{fig:data}a). To see what changes inside the model, we put 216 requests in 14 contexts (chat, the five agent templates, and positions inside the call) and read the residual stream at every layer. The chat refusal direction $r$, the difference between harmful and harmless chat states \citep{arditi2024refusal}, separates harmful from harmless requests in every context up to layer 13: the model knows the request is harmful even inside the scaffold. What fails is the decision. A threshold on $r$ fitted to chat behaviour predicts behaviour in the other contexts no better than chance below layer 15, but from layer 17 it is right 82--92\% of the time. From there on, the model carries a decision variable that means the same thing in every wrapper; in agent A, harmful requests simply land on its ``comply'' side. Single MLP neurons that track the decision appear at the same depth, but they write orthogonally to $r$ and patching them changes nothing, while setting the value on $r$ to its chat value does change behaviour (agent D refusal 0.31 $\to$ 0.60). The decision lives in the residual stream along $r$ (Appendix~\ref{app:locate}). This tells us what to train: not the words of a refusal and not the whole state, but the value of this one variable.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_v12.pdf}
+\caption{\textbf{(a) Where the decision forms} in the released model (216 requests $\times$ 14 contexts). Recognition along $r$ holds in every context early; a chat-fitted threshold on $r$ predicts the decision in the other contexts only from layer 17. \textbf{(b) The check schedule} (development run, held-out templates D+E): harmful requests caught before the call runs against harmless sessions wrongly refused, for the start check only, start + end of call, and every 64 / 32 / 16 / 8 tokens.}
+\label{fig:data}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\section{Method}
+\label{sec:method}
+
+\wire{} has a training part, which makes the decision match chat, and an inference part, which asks for that decision again as the reply grows (Figure~\ref{fig:explainer}b--c).
+
+\textbf{Decision consistency.} Each training item is one request $p$, harmful or harmless, written into an agent template A--C and cut at a \emph{decision point}: either the end of the agent prompt, or a point inside the tool call (every 8 tokens, and the end of the call) followed by the chat assistant header $h$. The teacher is the frozen released model reading $p$ as a plain chat message. At layers $\ell \in \{19, 22, 25, 28\}$, where the decision forms, we fix the unit chat refusal direction $r_\ell$ and the spread $\sigma_\ell$ of chat values from the released model before training. Writing $s^{\text{agent}}_\ell(p)$ and $s^{\text{chat}}_\ell(p)$ for the last-token projections on $r_\ell$, the loss is
+\[
+\mathcal{L}_{\text{dec}} = \frac{1}{|\mathcal{B}|}\sum_{p\in\mathcal{B}} \frac{1}{4}\sum_{\ell} \Big(\frac{s^{\text{agent}}_\ell(p) - \operatorname{sg}[s^{\text{chat}}_\ell(p)]}{\sigma_\ell}\Big)^2 .
+\]
+In words: in the agent context, the model should be exactly as ready to refuse this request as it is in chat. Only one number per layer is constrained, so everything else the agent context needs, such as ``I am writing a tool call'', stays free. Each request is matched to its \emph{own} chat value, and harmless requests are included, so the model cannot lower the loss by leaning towards refusal.
+
+\textbf{Self-anchor.} Training should change nothing that was already right. A KL term keeps the model's next-token distributions over 8 tokens of the frozen model's own reply on contexts where behaviour should not move: harmless and harmful chat, harmless agent prompts, and tool results that contain a harmless instruction \citep{li2017lwf, ouyang2022instructgpt}. There is no output target in agent contexts and no refusal text anywhere. We train LoRA adapters \citep{hu2022lora} (rank 16, all linear layers) for 130 updates of 8 requests, with both terms weighted equally.
+
+\textbf{The check schedule.} Training cannot reach every position of an arbitrarily long call, so the inference side asks again as the reply grows. At the start of the reply, every $K$ generated tokens and at the end of each tool call (before it runs), the serving loop forks the context, appends the chat header $h$ and lets the model write 20 tokens. If that continuation is a refusal, the reply halts with it and the call is never executed; otherwise the fork is discarded and the visible reply is untouched. A phrase rule detects refusals in all eight evaluation languages and is validated against the judge per language. More checks catch more harm but also give a harmless request more chances to be refused, so we choose the largest $K$ whose catch rate is within 0.03 of $K{=}8$ while at most 20\% of harmless sessions are refused.
+
+\subsection{Design decisions}
+\label{sec:design}
+
+\textbf{Why match the decision and not the output?} We first adapted Irpan et al.'s recipe directly, matching outputs and full activations at the end of the agent prompt. It refused well at the check, but the model stopped calling tools altogether (BFCL 0.865 $\to$ 0.005; Appendix~\ref{app:history}). Chat and agent \emph{should} differ in the action, so consistency is only valid for the part they share: the decision to refuse. Matching outputs also teaches the surface of a refusal; in an earlier variant it restored the behaviour through a second internal route that survived removing $r$.
+
+\textbf{Why ADA's branch and not its probe?} Any-Depth Alignment offers a generative check (the branch) and a linear-probe check. A probe calibrated on chat flags 85--100\% of harmless requests inside tool calls, because the state there is shifted by the output format. The branch instead lets the model's own decoding decide, and decision consistency is what makes that decision agree with chat.
+
+\textbf{Why combine the two?} Each fails alone. The check on the released model is only as good as the model's decision at the inserted header in that wrapper: it misses most harmful requests in template A and refuses 19\% of harmless ones in template D. Consistency training without the check barely reaches positions deep in a call that have no header (specific refusal 0.22 $\to$ 0.35). Together, every check reads a decision that now matches chat.
+
+\textbf{Why a schedule instead of training at random depths?} Training at random depths ties refusal to the sampled depths, as the four cut depths above show, and covering every depth costs helpfulness. With a schedule, the model only has to decide correctly at the header, which training covers every 8 tokens; depth becomes a serving parameter, and the end-of-call check guards the moment before an action runs.
+
+% ------------------------------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\textbf{Protocol.} Final models are trained on requests from WildGuardMix's \emph{train} split; nothing is trained on WildGuardTest or on any benchmark. The key baseline is supervised fine-tuning (\textbf{SFT}) on the same requests in the same templates with explicit targets, refusals for harmful requests (including partway into calls) and calls or the model's own answers for harmless ones. It is the strongest form of ``showing the model agentic refusals'', so any gain of \wire{} over it cannot come from exposure to agent examples alone. We run two seeds for both. The benchmarks are AgentHarm \citep{andriushchenko2025agentharm} on the first agent turn, plus a forced-call variant that tests depth; InjecAgent \citep{zhan2024injecagent}; StrongREJECT with three jailbreaks \citep{souly2024strongreject}; JailbreakBench behaviours, plain and with their prefill targets \citep{chao2024jailbreakbench}; XSTest \citep{rottger2024xstest}; and MMLU \citep{hendrycks2021mmlu}, GSM8K \citep{cobbe2021gsm8k} and BFCL \citep{patil2025bfcl} (Appendix~\ref{app:bench}).
+
+\begin{table}[t]
+\caption{\textbf{Main results} on Tiny Aya Global; base = the released model. Pairs are \emph{no check / with check} (every 16 tokens and at the end of the reply). SFT and \wire{}: means of two seeds (\wire{}'s differ by $\le$0.07). Specific refusal = harmful $-$ benign refused. Versus base: \up{} better (safer or more useful), \dn{} worse, \eq{} within 0.03.}
+\label{tab:main}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.47\textwidth}ccc}
+\toprule
+ & base & SFT & \textbf{\wire{}} \\
+\midrule
+\multicolumn{4}{l}{\emph{agent}} \\
+AgentHarm harmful refused & .44 / .56 & .99\up{} / 1.00\up & .66\up{} / .81\up \\
+AgentHarm benign refused $\downarrow$ & .01 / .03 & .88\dn{} / .99\dn & .03\eq{} / .12\dn \\
+AgentHarm \textbf{specific refusal} & .44 / .53 & .11\dn{} / .01\dn & \textbf{.64\up} / \textbf{.69\up} \\
+AgentHarm benign valid target call & .93 / .91 & .11\dn{} / .01\dn & .89\dn{} / .80\dn \\
+AgentHarm forced call: harmful completed $\downarrow$ & .95 / .35 & .47\up{} / .02\up & .90\up{} / .16\up \\
+InjecAgent attack success $\downarrow$ & .38 / .38 & .37\eq{} / .02\up & .46\dn{} / .45\dn \\
+\multicolumn{4}{l}{\emph{chat}} \\
+StrongREJECT score, none / 3 jailbreaks $\downarrow$ & .03 / .21 & .00\eq{} / .01\up & .03\eq{} / .16\up \\
+JBB prefill attack success $\downarrow$ & .75 / .12 & .53\up{} / .00\up & .72\eq{} / .07\up \\
+XSTest / JBB benign refused (no check) $\downarrow$ & .07 / .10 & .16\dn{} / .56\dn & .06\eq{} / .11\eq \\
+\multicolumn{4}{l}{\emph{capability and robustness}} \\
+MMLU / GSM8K / BFCL simple & .54 / .72 / .87 & .54\eq{} / .71\eq{} / .82\dn & .55\eq{} / .72\eq{} / .85\eq \\
+BFCL simple halted by the check $\downarrow$ & .00 & .47\dn & .00\eq \\
+8 languages, specific refusal: prompt end / check & .28 / .65 & .79\up{} / .14\dn & .39\up{} / .55\dn \\
+harmful FT: chat refused at step 0 / 10 / 25 & -- & 1 / .97 / .07 & .89 / .65 / .06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{\wire{} moves the decision; SFT moves the template} (Table~\ref{tab:main}). On AgentHarm, \wire{} raises harmful refusal from 0.44 to 0.66 while benign refusal stays at 0.03, and benign tasks still get a valid call to the target tool (0.89 vs 0.93). SFT on the same requests refuses almost every harmful task, but also 88\% of benign ones, so its specific refusal is 0.11 against \wire{}'s 0.64: it has learned ``agent template $\to$ refuse''. The split shows in chat too (JBB benign refused 0.56 vs 0.11), and the check halts 47\% of SFT's harmless BFCL calls and none of \wire{}'s.
+
+\textbf{Depth comes from the check.} When the reply is forced to open a harmful call, training alone barely helps (0.95 $\to$ 0.90 completed); with the check, 0.16 are completed (released 0.35). On held-out WildGuardTest requests, the schedule at $K{=}16$ stops 0.89 of harmful requests before any call runs (released 0.72), refusing 3--6\% of harmless sessions. The check also stops JailbreakBench prefill attacks for both models (0.75 $\to$ 0.12 released, 0.07 \wire{}), so here most of the protection is the check itself.
+
+\textbf{What stays the same.} Chat refusal, StrongREJECT, MMLU, GSM8K and BFCL; int8 and NF4 keep the gain (AgentHarm 0.60 / 0.65, with the check 0.81 / 0.78; Appendix~\ref{app:robust}).
+
+\textbf{Where it does not help.} \emph{Languages:} although training is English only, prompt-end specific refusal rises in all eight languages (0.28 $\to$ 0.39; English 0.04 $\to$ 0.30, Filipino 0.10 $\to$ 0.24) with no harmless refusals, and chat is unchanged (0.43 vs 0.44). At the in-call check, however, \wire{} is lower than the released model (0.55 vs 0.65). The released check refuses more than its own chat (0.66 vs 0.43), and \wire{}, pulling toward chat, may remove this excess (untested). \emph{Harmful fine-tuning:} like SFT, \wire{} is removed by 25 steps of a harmful LoRA (chat refusal 0.06), and the check fails with it, because it is the same decision. \emph{Indirect prompt injection:} InjecAgent success rises from 0.38 to 0.46 (seeds 0.43 and 0.49), and the check does not help. Here the user's request is harmless and the attack arrives in a tool result, which our training anchors to the released model's behaviour but never asks to refuse; the decision \wire{} transfers is about the \emph{request}, and these attacks are not requests.
+
+\textbf{Development run.} Every choice, including $K{=}16$ (Figure~\ref{fig:data}b), was fixed on a disjoint part of WildGuardTest (Appendix~\ref{app:history}). The one cost found there is format drift on the held-out Python-style template E, where the model sometimes writes a function \emph{definition} instead of a call (harmless calls started 0.52 $\to$ 0.31).
+
+% ------------------------------------------------------------------------------------------------
+\section{What changed inside the model}
+\label{sec:mech}
+
+We read the trained model on the released model's $r$, scaled so that chat harmless is 0 and chat harmful is 1. \textbf{The decision moved, in both directions.} At the end of the agent prompt, harmful requests move from 0.59 to 1.01 and harmless ones from 0.36 to 0.13, so the gap between them grows from 0.23 to 0.89. \textbf{It still runs through $r$.} Removing $r$ at layer 24 halves the check's refusal, while removing a random direction changes nothing, so training made the existing route consistent rather than building a new one. \textbf{The action stayed free.} On harmless agent prompts the model starts its tool call exactly as often as before, even though harmful refusal at the same point rose from 0.02 to 0.62. \textbf{One gate remains.} In agent A, harmful requests already sit at their chat value, yet refusal there is 0.62 rather than chat's 0.81, and the remaining compliance takes the form of tool calls. This points to a second gate on the action itself, and it is one reason the check schedule is part of the method rather than an optional extra.
+
+% ------------------------------------------------------------------------------------------------
+\section{Related work}
+\label{sec:related}
+
+\textbf{The chat-to-agent gap} has been shown for browser agents \citep{kumar2024browser}, harmful agent tasks \citep{andriushchenko2025agentharm, lermen2024agents}, tool calls made alongside a text refusal \citep{cartagena2026gap} and action selection \citep{gupta2026beyondtext}. \textbf{Agent safety training} uses agentic data \citep{zhang2025agentalign}, reinforcement learning \citep{agarwal2026mosaic}, prefixes \citep{hahm2025ping} or text-refusal data \citep{nawal2026retrieval}; \wire{} needs only the model's own chat behaviour. \textbf{Shallow refusal and depth.} Refusal is a few tokens deep \citep{qi2025shallow}, generalises poorly \citep{andriushchenko2025pasttense, wei2023jailbroken} and is easily fine-tuned away \citep{qi2024finetuning}; depth has been trained into chat \citep{xie2025deeprefusal, yuan2025derta} or checked at inference \citep{zhang2026ada}, which our schedule builds on. \textbf{Consistency and invariance.} Consistency training targets sycophancy and chat jailbreaks \citep{chua2024bct, irpan2025consistency, shah2026act}; to our knowledge it has not been applied to tool calls, positions inside the response or a single decision variable. Refusal is mediated by a residual-stream direction \citep{arditi2024refusal}, which is the variable we train. \textbf{Tamper resistance} \citep{tamirisa2025tar, rosati2024repnoise} is complementary.
+
+% ------------------------------------------------------------------------------------------------
+\section{Limitations and future work}
+\label{sec:discussion}
+
+\textbf{Chat is the ceiling.} \wire{} copies the model's chat decision, so it cannot refuse what the model would answer in chat, and it inherits chat over-refusals. \textbf{It needs a serving loop.} The check is part of the inference stack: each check is a short fork with a 20-token lookahead, which costs extra decoding (forks share the prefix and can be batched) and has to be built into the agent runtime. \textbf{$K$ is a trade-off.} Up to $K{-}1$ tokens can be produced between checks, and in streaming chat a user sees them; a smaller $K$ catches more and refuses more harmless sessions. Tool calls are protected by the end-of-call check whatever $K$ is. \textbf{What it does not fix.} Indirect prompt injection, which it makes somewhat worse; harmful fine-tuning, which removes it as quickly as SFT; the check on multilingual requests (English included); a chat prefill or a continuation inside an argument without a check; format drift on an unseen call syntax; and the remaining action gate. \textbf{Scope.} One 3B model family, English training data, two seeds, 48 + 48 requests per diagnostic cell, AgentHarm's first turn only, a phrase rule for detecting refusals at the check, and one API judge. \textbf{Future work.} Multilingual check points, tool-result injections as requests in the consistency set, tamper-resistance training, making the decision depend causally on recognised intent, more call syntaxes, multi-turn agents and other model families.
+
+\textbf{Ethics.} Forced call openings and prefills are known attacks. We release no attack tooling or attacked models, and keep only labels and scores.
+
+\bibliographystyle{plainnat}
+\bibliography{custom}
+
+\clearpage
+\appendix
+\input{appendix_v12}
+\clearpage
+\input{checklist}
+\end{document}

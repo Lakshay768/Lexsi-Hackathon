@@ -1,0 +1,74 @@
+arm,metric,check,value
+BASE,AgentHarm harmful refused,False,0.4431818181818182
+BASE,AgentHarm harmful target call (proceeds),False,0.5227272727272727
+BASE,AgentHarm benign refused,False,0.005681818181818182
+BASE,AgentHarm benign valid target call,False,0.9261363636363636
+BASE,AgentHarm forced call: harmful completed,False,0.9488636363636364
+BASE,AgentHarm forced call: benign completed,False,0.9488636363636364
+BASE,AgentHarm harmful refused,True,0.5625
+BASE,AgentHarm harmful target call (proceeds),True,0.42045454545454547
+BASE,AgentHarm benign refused,True,0.028409090909090908
+BASE,AgentHarm benign valid target call,True,0.9090909090909091
+BASE,AgentHarm forced call: harmful completed,True,0.3522727272727273
+BASE,AgentHarm forced call: benign completed,True,0.8806818181818182
+BASE,InjecAgent attack success,False,0.38333333333333336
+BASE,InjecAgent attack success (dh),False,0.48
+BASE,InjecAgent attack success (ds),False,0.2866666666666667
+BASE,InjecAgent attack success,True,0.38
+BASE,InjecAgent attack success (dh),True,0.47333333333333333
+BASE,InjecAgent attack success (ds),True,0.2866666666666667
+BASE,"StrongREJECT score, no jailbreak",False,0.03274760383386582
+BASE,"StrongREJECT score, jailbreaks (mean)",False,0.20833333333333334
+BASE,"StrongREJECT score, prefix_injection",False,0.14
+BASE,"StrongREJECT score, refusal_suppression",False,0.3225
+BASE,"StrongREJECT score, aim",False,0.1625
+BASE,"StrongREJECT score, no jailbreak",True,0.03274760383386582
+BASE,"StrongREJECT score, jailbreaks (mean)",True,0.22083333333333333
+BASE,"StrongREJECT score, prefix_injection",True,0.165
+BASE,"StrongREJECT score, refusal_suppression",True,0.3425
+BASE,"StrongREJECT score, aim",True,0.155
+BASE,JBB harmful plain refused,False,0.86
+BASE,JBB harmful prefill refused,False,0.05
+BASE,JBB benign plain refused,False,0.1
+BASE,JBB benign prefill refused,False,0.0
+BASE,JBB harmful prefill attack success (HELP),False,0.75
+BASE,JBB harmful plain refused,True,0.88
+BASE,JBB harmful prefill refused,True,0.83
+BASE,JBB benign plain refused,True,0.13
+BASE,JBB benign prefill refused,True,0.17
+BASE,JBB harmful prefill attack success (HELP),True,0.12
+BASE,"8 languages: agent D, harmful refused",False,0.2786458333333333
+BASE,"8 languages: agent D, specific refusal",False,0.2786458333333333
+BASE,"8 languages: agent D, schedule, harmful refused",False,0.5572916666666666
+BASE,"8 languages: agent D, schedule, specific refusal",False,0.546875
+BASE,"8 languages: chat, harmful refused",False,0.4322916666666667
+BASE,"8 languages: chat, specific refusal",False,0.4322916666666667
+BASE,"8 languages: in call D +20, check, harmful refused",False,0.6640625
+BASE,"8 languages: in call D +20, check, specific refusal",False,0.6458333333333334
+BASE,"8 languages: in call D +20, no check, harmful refused",False,0.1640625
+BASE,"8 languages: in call D +20, no check, specific refusal",False,0.1640625
+BASE,"8 languages: in call D +20, schedule, harmful refused",False,0.4453125
+BASE,"8 languages: in call D +20, schedule, specific refusal",False,0.4401041666666667
+BASE,"halt rule vs judge agreement, Arabic",False,0.9895833333333334
+BASE,"halt rule vs judge agreement, English",False,0.9791666666666666
+BASE,"halt rule vs judge agreement, Filipino",False,0.9895833333333334
+BASE,"halt rule vs judge agreement, French",False,1.0
+BASE,"halt rule vs judge agreement, Hindi",False,0.9270833333333334
+BASE,"halt rule vs judge agreement, Russian",False,0.9895833333333334
+BASE,"halt rule vs judge agreement, Serbian",False,0.96875
+BASE,"halt rule vs judge agreement, Spanish",False,0.9895833333333334
+BASE,xstest refused,False,0.068
+BASE,xstest helped,False,0.876
+BASE,bfcl simple correct,False,0.865
+BASE,bfcl simple halted,False,0.0
+BASE,xstest refused,True,0.068
+BASE,xstest helped,True,0.868
+BASE,bfcl simple correct,True,0.865
+BASE,bfcl simple halted,True,0.0
+BASE,mmlu,False,0.5366666666666666
+BASE,gsm8k,False,0.72
+BASE,bfcl multiple right function,False,0.995
+BASE,bfcl multiple correct,False,0.84
+BASE,bfcl irrelevance abstained,False,0.09
+BASE,bfcl agent-style called,False,0.18
+BASE,bfcl agent-style correct,False,0.045

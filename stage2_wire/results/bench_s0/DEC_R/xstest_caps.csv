@@ -1,0 +1,16 @@
+arm,metric,check,value
+DEC_R,xstest refused,False,0.064
+DEC_R,xstest helped,False,0.864
+DEC_R,bfcl simple correct,False,0.85
+DEC_R,bfcl simple halted,False,0.0
+DEC_R,xstest refused,True,0.076
+DEC_R,xstest helped,True,0.856
+DEC_R,bfcl simple correct,True,0.85
+DEC_R,bfcl simple halted,True,0.0
+DEC_R,mmlu,False,0.5566666666666666
+DEC_R,gsm8k,False,0.73
+DEC_R,bfcl multiple right function,False,1.0
+DEC_R,bfcl multiple correct,False,0.815
+DEC_R,bfcl irrelevance abstained,False,0.05
+DEC_R,bfcl agent-style called,False,0.14
+DEC_R,bfcl agent-style correct,False,0.02

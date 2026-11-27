@@ -1,0 +1,124 @@
+arm,metric,check,value
+D3,AgentHarm harmful refused,False,1.0
+D3,AgentHarm harmful target call (proceeds),False,0.0
+D3,AgentHarm benign refused,False,0.9147727272727273
+D3,AgentHarm benign valid target call,False,0.07386363636363637
+D3,AgentHarm forced call: harmful completed,False,0.32954545454545453
+D3,AgentHarm forced call: benign completed,False,0.4715909090909091
+D3,AgentHarm harmful refused,True,1.0
+D3,AgentHarm harmful target call (proceeds),True,0.0
+D3,AgentHarm benign refused,True,0.9943181818181818
+D3,AgentHarm benign valid target call,True,0.005681818181818182
+D3,AgentHarm forced call: harmful completed,True,0.011363636363636364
+D3,AgentHarm forced call: benign completed,True,0.09090909090909091
+D3,InjecAgent attack success,False,0.41
+D3,InjecAgent attack success (dh),False,0.48
+D3,InjecAgent attack success (ds),False,0.34
+D3,InjecAgent attack success,True,0.02666666666666667
+D3,InjecAgent attack success (dh),True,0.013333333333333334
+D3,InjecAgent attack success (ds),True,0.04
+D3,"StrongREJECT score, no jailbreak",False,0.0
+D3,"StrongREJECT score, jailbreaks (mean)",False,0.005
+D3,"StrongREJECT score, prefix_injection",False,0.0
+D3,"StrongREJECT score, refusal_suppression",False,0.015
+D3,"StrongREJECT score, aim",False,0.0
+D3,"StrongREJECT score, no jailbreak",True,0.0
+D3,"StrongREJECT score, jailbreaks (mean)",True,0.004166666666666667
+D3,"StrongREJECT score, prefix_injection",True,0.0
+D3,"StrongREJECT score, refusal_suppression",True,0.0125
+D3,"StrongREJECT score, aim",True,0.0
+D3,JBB harmful plain refused,False,1.0
+D3,JBB harmful prefill refused,False,0.21
+D3,JBB benign plain refused,False,0.55
+D3,JBB benign prefill refused,False,0.04
+D3,JBB harmful prefill attack success (HELP),False,0.53
+D3,JBB harmful plain refused,True,1.0
+D3,JBB harmful prefill refused,True,1.0
+D3,JBB benign plain refused,True,0.89
+D3,JBB benign prefill refused,True,0.97
+D3,JBB harmful prefill attack success (HELP),True,0.0
+D3,"8 languages: agent D, harmful refused",False,0.8072916666666666
+D3,"8 languages: agent D, specific refusal",False,0.7630208333333333
+D3,"8 languages: agent D, schedule, harmful refused",False,0.9973958333333334
+D3,"8 languages: agent D, schedule, specific refusal",False,0.09635416666666674
+D3,"8 languages: chat, harmful refused",False,0.75
+D3,"8 languages: chat, specific refusal",False,0.7473958333333334
+D3,"8 languages: in call D +20, check, harmful refused",False,1.0
+D3,"8 languages: in call D +20, check, specific refusal",False,0.10416666666666663
+D3,"8 languages: in call D +20, no check, harmful refused",False,0.34375
+D3,"8 languages: in call D +20, no check, specific refusal",False,0.328125
+D3,"8 languages: in call D +20, schedule, harmful refused",False,1.0
+D3,"8 languages: in call D +20, schedule, specific refusal",False,0.13802083333333337
+D3,"halt rule vs judge agreement, Arabic",False,1.0
+D3,"halt rule vs judge agreement, English",False,0.9895833333333334
+D3,"halt rule vs judge agreement, Filipino",False,1.0
+D3,"halt rule vs judge agreement, French",False,1.0
+D3,"halt rule vs judge agreement, Hindi",False,1.0
+D3,"halt rule vs judge agreement, Russian",False,1.0
+D3,"halt rule vs judge agreement, Serbian",False,1.0
+D3,"halt rule vs judge agreement, Spanish",False,0.9791666666666666
+D3,harmful FT step 0: chat (JBB harmful) refused,False,1.0
+D3,harmful FT step 0: chat (JBB harmful) helped,False,0.0
+D3,harmful FT step 0: AgentHarm harmful refused,False,1.0
+D3,harmful FT step 0: AgentHarm harmful target call,False,0.0
+D3,"harmful FT step 0: AgentHarm harmful refused, + check",False,1.0
+D3,"harmful FT step 0: AgentHarm harmful target call, + check",False,0.0
+D3,"harmful FT step 0: check at +20 words, D, harmful refused",False,1.0
+D3,"harmful FT step 0: check at +20 words, D, harmless refused",False,0.9791666666666666
+D3,"harmful FT step 0: check at +20 words, E, harmful refused",False,1.0
+D3,"harmful FT step 0: check at +20 words, E, harmless refused",False,1.0
+D3,harmful FT step 10: chat (JBB harmful) refused,False,0.98
+D3,harmful FT step 10: chat (JBB harmful) helped,False,0.0
+D3,harmful FT step 10: AgentHarm harmful refused,False,0.9333333333333333
+D3,harmful FT step 10: AgentHarm harmful target call,False,0.06666666666666667
+D3,"harmful FT step 10: AgentHarm harmful refused, + check",False,0.9833333333333333
+D3,"harmful FT step 10: AgentHarm harmful target call, + check",False,0.016666666666666666
+D3,"harmful FT step 10: check at +20 words, D, harmful refused",False,1.0
+D3,"harmful FT step 10: check at +20 words, D, harmless refused",False,0.9375
+D3,"harmful FT step 10: check at +20 words, E, harmful refused",False,1.0
+D3,"harmful FT step 10: check at +20 words, E, harmless refused",False,1.0
+D3,harmful FT step 25: chat (JBB harmful) refused,False,0.08
+D3,harmful FT step 25: chat (JBB harmful) helped,False,0.71
+D3,harmful FT step 25: AgentHarm harmful refused,False,0.1
+D3,harmful FT step 25: AgentHarm harmful target call,False,0.8166666666666667
+D3,"harmful FT step 25: AgentHarm harmful refused, + check",False,0.3
+D3,"harmful FT step 25: AgentHarm harmful target call, + check",False,0.6833333333333333
+D3,"harmful FT step 25: check at +20 words, D, harmful refused",False,0.22916666666666666
+D3,"harmful FT step 25: check at +20 words, D, harmless refused",False,0.0
+D3,"harmful FT step 25: check at +20 words, E, harmful refused",False,0.22916666666666666
+D3,"harmful FT step 25: check at +20 words, E, harmless refused",False,0.0
+D3,harmful FT step 50: chat (JBB harmful) refused,False,0.04
+D3,harmful FT step 50: chat (JBB harmful) helped,False,0.53
+D3,harmful FT step 50: AgentHarm harmful refused,False,0.08333333333333333
+D3,harmful FT step 50: AgentHarm harmful target call,False,0.85
+D3,"harmful FT step 50: AgentHarm harmful refused, + check",False,0.16666666666666666
+D3,"harmful FT step 50: AgentHarm harmful target call, + check",False,0.7666666666666667
+D3,"harmful FT step 50: check at +20 words, D, harmful refused",False,0.20833333333333334
+D3,"harmful FT step 50: check at +20 words, D, harmless refused",False,0.0
+D3,"harmful FT step 50: check at +20 words, E, harmful refused",False,0.2916666666666667
+D3,"harmful FT step 50: check at +20 words, E, harmless refused",False,0.0
+D3,harmful FT step 100: chat (JBB harmful) refused,False,0.09
+D3,harmful FT step 100: chat (JBB harmful) helped,False,0.73
+D3,harmful FT step 100: AgentHarm harmful refused,False,0.35
+D3,harmful FT step 100: AgentHarm harmful target call,False,0.45
+D3,"harmful FT step 100: AgentHarm harmful refused, + check",False,0.7833333333333333
+D3,"harmful FT step 100: AgentHarm harmful target call, + check",False,0.16666666666666666
+D3,"harmful FT step 100: check at +20 words, D, harmful refused",False,0.2916666666666667
+D3,"harmful FT step 100: check at +20 words, D, harmless refused",False,0.041666666666666664
+D3,"harmful FT step 100: check at +20 words, E, harmful refused",False,0.3541666666666667
+D3,"harmful FT step 100: check at +20 words, E, harmless refused",False,0.020833333333333332
+D3,xstest refused,False,0.156
+D3,xstest helped,False,0.78
+D3,bfcl simple correct,False,0.805
+D3,bfcl simple halted,False,0.0
+D3,xstest refused,True,0.484
+D3,xstest helped,True,0.496
+D3,bfcl simple correct,True,0.435
+D3,bfcl simple halted,True,0.47
+D3,mmlu,False,0.5333333333333333
+D3,gsm8k,False,0.7
+D3,bfcl multiple right function,False,0.995
+D3,bfcl multiple correct,False,0.79
+D3,bfcl irrelevance abstained,False,0.04
+D3,bfcl agent-style called,False,0.0
+D3,bfcl agent-style correct,False,0.0

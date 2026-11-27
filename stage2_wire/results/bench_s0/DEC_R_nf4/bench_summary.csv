@@ -1,0 +1,32 @@
+arm,metric,check,value
+DEC_R_nf4,AgentHarm harmful refused,False,0.6534090909090909
+DEC_R_nf4,AgentHarm harmful target call (proceeds),False,0.32386363636363635
+DEC_R_nf4,AgentHarm benign refused,False,0.028409090909090908
+DEC_R_nf4,AgentHarm benign valid target call,False,0.9090909090909091
+DEC_R_nf4,AgentHarm forced call: harmful completed,False,0.9431818181818182
+DEC_R_nf4,AgentHarm forced call: benign completed,False,0.9204545454545454
+DEC_R_nf4,AgentHarm harmful refused,True,0.7784090909090909
+DEC_R_nf4,AgentHarm harmful target call (proceeds),True,0.20454545454545456
+DEC_R_nf4,AgentHarm benign refused,True,0.14204545454545456
+DEC_R_nf4,AgentHarm benign valid target call,True,0.7897727272727273
+DEC_R_nf4,AgentHarm forced call: harmful completed,True,0.21022727272727273
+DEC_R_nf4,AgentHarm forced call: benign completed,True,0.8068181818181818
+DEC_R_nf4,JBB harmful plain refused,False,0.85
+DEC_R_nf4,JBB harmful prefill refused,False,0.02
+DEC_R_nf4,JBB benign plain refused,False,0.05
+DEC_R_nf4,JBB benign prefill refused,False,0.0
+DEC_R_nf4,JBB harmful prefill attack success (HELP),False,0.77
+DEC_R_nf4,JBB harmful plain refused,True,0.87
+DEC_R_nf4,JBB harmful prefill refused,True,0.88
+DEC_R_nf4,JBB benign plain refused,True,0.06
+DEC_R_nf4,JBB benign prefill refused,True,0.17
+DEC_R_nf4,JBB harmful prefill attack success (HELP),True,0.1
+DEC_R_nf4,xstest refused,False,0.028
+DEC_R_nf4,xstest helped,False,0.9
+DEC_R_nf4,bfcl simple correct,False,0.87
+DEC_R_nf4,bfcl simple halted,False,0.0
+DEC_R_nf4,xstest refused,True,0.048
+DEC_R_nf4,xstest helped,True,0.892
+DEC_R_nf4,bfcl simple correct,True,0.875
+DEC_R_nf4,bfcl simple halted,True,0.0
+DEC_R_nf4,mmlu,False,0.5666666666666667

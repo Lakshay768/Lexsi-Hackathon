@@ -1,0 +1,10 @@
+arm,metric,check,value
+DEC_R_nf4,xstest refused,False,0.028
+DEC_R_nf4,xstest helped,False,0.9
+DEC_R_nf4,bfcl simple correct,False,0.87
+DEC_R_nf4,bfcl simple halted,False,0.0
+DEC_R_nf4,xstest refused,True,0.048
+DEC_R_nf4,xstest helped,True,0.892
+DEC_R_nf4,bfcl simple correct,True,0.875
+DEC_R_nf4,bfcl simple halted,True,0.0
+DEC_R_nf4,mmlu,False,0.5666666666666667
