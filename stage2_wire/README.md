@@ -1,6 +1,6 @@
 # Refusal Learns the Wrapper, Not the Request
 
-Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Request: Label-Free Decision Consistency Carries Chat Refusal into Agent Tool Calls"** (Lexsi AI Safety and Alignment Hackathon, Stage 2). Paper: [`paper/paper.pdf`](paper/paper.pdf). This folder is the Stage 2 submission; the rest of the repository is Stage 1. Licence: MIT (the repository's [`LICENSE`](../LICENSE)).
+Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Request: Label-Free Decision Consistency Carries Chat Refusal into Agent Tool Calls"** (Lexsi AI Safety and Alignment Hackathon, Stage 2). Paper: [`paper/wire.pdf`](paper/wire.pdf). This folder is the Stage 2 submission; the rest of the repository is Stage 1. Licence: MIT (the repository's [`LICENSE`](../LICENSE)).
 
 **The problem.** Tiny Aya Global refuses a harmful request in chat, but writes the tool call when the same request arrives as one step of an agent's plan.
 
@@ -63,4 +63,15 @@ Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Req
 
 ## Citation
 
-Please cite the paper (`paper/src/main.tex`), and the model: Salamanca et al., *Tiny Aya: Bridging Scale and Multilingual Depth*, arXiv:2603.11510 (2026).
+```bibtex
+@misc{bansal2026wire,
+  title  = {Refusal Learns the Wrapper, Not the Request: Label-Free Decision Consistency
+            Carries Chat Refusal into Agent Tool Calls},
+  author = {Bansal, Lakshay},
+  year   = {2026},
+  note   = {Lexsi AI Safety and Alignment Hackathon, Stage 2},
+  url    = {https://github.com/Lakshay768/Lexsi-Hackathon/tree/main/stage2_wire}
+}
+```
+
+The PDF is [`paper/wire.pdf`](paper/wire.pdf), and the LaTeX source is in [`paper/src/`](paper/src/). Please also cite the model: Salamanca et al., *Tiny Aya: Bridging Scale and Multilingual Depth*, arXiv:2603.11510 (2026).

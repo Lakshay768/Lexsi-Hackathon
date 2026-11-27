@@ -1,6 +1,6 @@
 # Refusal Is Keyed to Context, Not Content
 
-> **Stage 2 (Nov 2026):** the follow-up paper, *Refusal Learns the Wrapper, Not the Request: Label-Free Decision Consistency Carries Chat Refusal into Agent Tool Calls*, with its code, notebooks and result labels, is in [`stage2_wire/`](stage2_wire/) (paper: [`stage2_wire/paper/paper.pdf`](stage2_wire/paper/paper.pdf)). Everything else in this repository is the Stage 1 work.
+> **Stage 2 (Nov 2026):** the follow-up paper, *Refusal Learns the Wrapper, Not the Request: Label-Free Decision Consistency Carries Chat Refusal into Agent Tool Calls*, with its code, notebooks and result labels, is in [`stage2_wire/`](stage2_wire/) (paper: [`stage2_wire/paper/wire.pdf`](stage2_wire/paper/wire.pdf)). Everything else in this repository is the Stage 1 work.
 
 ### Why chat safety doesn't reach agent actions, what training fixes it, and a monitor that watches every step
 
