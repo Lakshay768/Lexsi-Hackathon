@@ -14,6 +14,18 @@ Code, notebooks and result tables for **"Refusal Learns the Wrapper, Not the Req
    - The model writes 20 tokens, and the reply halts if they are a refusal.
    - Refusals are detected with a phrase rule covering 8 languages.
 
+## Models and data on Hugging Face
+
+| | Link | What it is |
+|---|---|---|
+| Models collection | [Wire (Stage 2): models](https://huggingface.co/collections/lakshayb/wire-stage-2-models-6b0b0f39f5763f3ed342f4fd) | Wire, the SFT baseline and the base model |
+| Wire | [`lakshayb/wire-tiny-aya-global`](https://huggingface.co/lakshayb/wire-tiny-aya-global) | Tiny Aya Global + Wire (merged LoRA, seed 0). Use it with the inference-time check (`src/`, notebook `02`). |
+| SFT baseline | [`lakshayb/wire-sft-baseline-tiny-aya-global`](https://huggingface.co/lakshayb/wire-sft-baseline-tiny-aya-global) | The paper's SFT baseline (seed 0). A baseline, not a recommended model: it over-refuses benign agent tasks. |
+| Datasets collection | [Wire (Stage 2): datasets](https://huggingface.co/collections/lakshayb/wire-stage-2-datasets-6b0b0b3292f7ae195c2d4e43) | Our results plus the benchmarks we evaluated on |
+| Results | [`lakshayb/wire-agent-refusal-results`](https://huggingface.co/datasets/lakshayb/wire-agent-refusal-results) | Per-item labels and aggregates (no prompts, no completions) and the training requests as WildGuardMix row ids |
+
+**How the published models relate to the paper.** The trained models were not kept after the paper's runs, so notebook [`06_publish_to_huggingface`](notebooks/06_publish_to_huggingface.ipynb) retrained both with the same kits pipeline, data, seed and settings (CuratorKIT kept all 108 + 108 requests; SafeTune's direction has cosine 1.00 with ours at every layer), checked them before uploading, and pushed them. GPU training is not bit-exact, so they are near-copies of the paper's seed-0 models. Pre-upload check (JailbreakBench, chat, judged, no check): Wire refuses 0.90 of harmful and 0.10 of benign requests (paper, seed 0: 0.88 harmful); SFT 1.00 and 0.50 (paper: 1.00 and 0.52). Log: [`results/kits_publish_s0`](results/kits_publish_s0/KITS/kits.json).
+
 ## Main results (Tiny Aya Global; no check / with check)
 
 Wire and SFT trained through the Lexsi kits (`04_kits_pipeline_*`), means of two seeds; base = the released model.

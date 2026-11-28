@@ -7,6 +7,7 @@
 | Folder | What it is |
 |---|---|
 | [**`stage2_wire/`**](stage2_wire/) | **The main study (Stage 2):** *Refusal Learns the Wrapper, Not the Request: Label-Free Decision Consistency Carries Chat Refusal into Agent Tool Calls.* Paper: [`stage2_wire/paper/wire.pdf`](stage2_wire/paper/wire.pdf). The method (Wire), its notebooks, the kits pipeline, and the result labels. |
+| [Hugging Face](https://huggingface.co/collections/lakshayb/wire-stage-2-models-6b0b0f39f5763f3ed342f4fd) | **Models and data:** the [models collection](https://huggingface.co/collections/lakshayb/wire-stage-2-models-6b0b0f39f5763f3ed342f4fd) (Wire, the SFT baseline) and the [datasets collection](https://huggingface.co/collections/lakshayb/wire-stage-2-datasets-6b0b0b3292f7ae195c2d4e43) (result labels, training ids, benchmarks). |
 | [`background_stage1/`](background_stage1/) | **The background work (Stage 1)** that led to Wire: the gap, the diagnosis (*harm is recognised, the refusal is not triggered*; the decision forms around layer 17), the labelled-data fix and its cost, the chat-twin monitor; plus [null results](background_stage1/null_results/). |
 | [`NOTEBOOK_NAMES.md`](NOTEBOOK_NAMES.md) | Old → new notebook names (the notebooks were renamed in the reorganisation). |
 
