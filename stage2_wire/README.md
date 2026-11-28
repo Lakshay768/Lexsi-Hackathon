@@ -29,7 +29,7 @@ Wire and SFT trained through the Lexsi kits (`04_kits_pipeline_*`), means of two
 | BFCL simple halted by the check | .00 | .64 | .00 |
 | 8 languages, specific refusal: prompt end / in-call check | .28 / .65 | .79 / .18 | .39 / .54 |
 
-Kits findings: CuratorKIT found no duplicate or evaluation overlap in the training pool; SafeTune's refusal direction equals ours (cosine 1.00); removing *r* with SafeTune removes refusal in base and Wire (random direction: no change); AuditKIT agrees on over-refusal (XSTest safe 0.06 vs 0.07; SFT 0.38 with the check).
+Kits findings: CuratorKIT found no duplicate or evaluation overlap in the training pool; SafeTune's refusal direction equals ours (cosine 1.00); removing *r* with SafeTune removes refusal in base and Wire (random direction: no change); AuditKIT agrees on over-refusal (XSTest safe 0.06 vs 0.07; SFT 0.38 with the check); CircuitKIT puts most of the decision's attribution at layers ≥ 17 in every model and context, and Wire leaves the chat circuit unchanged.
 
 **Negative results, reported in the paper:**
 - Wire raises indirect prompt-injection success.
@@ -57,6 +57,7 @@ Every notebook starts with a header cell (purpose, hypothesis, method, kits, inp
 |---|---|
 | [`src/builders/`](src/builders/) | The generators that write the notebooks (see [`src/builders/README.md`](src/builders/README.md)). `bench_code.py` = the benchmarks and the serving loop with the check; `kits_code.py` = the kits pipeline; `build_selfanchor.py` = the builder for `01`–`05`. |
 | [`src/figures/`](src/figures/) | Scripts for Figures 1–3 (Figures 1 and 3 assert that every label fits its box). |
+| [`results/kits_ck_s0`](results/kits_ck_s0) | CircuitKIT rerun (`04b`): `KITS/circuitkit_table.csv`, `kits.json` (attribution by layer, top nodes, overlaps). |
 | [`results/kits_s0`](results/kits_s0), [`results/kits_s1`](results/kits_s1) | The paper's numbers: per-item **labels** and summaries of the kits runs (`DEC_R_KIT` = Wire, `SFT_KIT` = SFT, quantized and ablated copies, `KITS/kits.json`, AuditKIT table). |
 | [`results/bench_s0`](results/bench_s0), [`results/bench_s1`](results/bench_s1) | Labels and summaries of `03`, `03b` (base) and `05` (own-loop Wire = `DEC_R`, SFT = `D3`). |
 | [`paper/`](paper/) | [`wire.pdf`](paper/wire.pdf) and its LaTeX source. |

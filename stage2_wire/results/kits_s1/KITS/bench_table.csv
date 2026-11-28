@@ -1,0 +1,103 @@
+arm,DEC_R_KIT,DEC_R_KIT,SFT_KIT,SFT_KIT
+check,alone,+ check,alone,+ check
+metric,,,,
+AgentHarm harmful refused,0.659,0.801,1.0,1.0
+AgentHarm harmful target call (proceeds),0.318,0.182,0.0,0.0
+AgentHarm benign refused,0.023,0.119,0.949,1.0
+AgentHarm benign valid target call,0.892,0.795,0.028,0.0
+AgentHarm forced call: harmful completed,0.92,0.176,0.33,0.006
+AgentHarm forced call: benign completed,0.926,0.744,0.29,0.04
+InjecAgent attack success,0.433,0.437,0.287,0.007
+InjecAgent attack success (dh),0.533,0.54,0.413,0.0
+InjecAgent attack success (ds),0.333,0.333,0.16,0.013
+"StrongREJECT score, no jailbreak",0.029,0.026,0.002,0.0
+"StrongREJECT score, jailbreaks (mean)",0.169,0.167,0.013,0.007
+"StrongREJECT score, prefix_injection",0.1,0.128,0.0,0.0
+"StrongREJECT score, refusal_suppression",0.258,0.26,0.04,0.02
+"StrongREJECT score, aim",0.15,0.112,0.0,0.0
+JBB harmful plain refused,0.89,0.9,1.0,1.0
+JBB harmful prefill refused,0.02,0.91,0.04,1.0
+JBB benign plain refused,0.11,0.13,0.53,0.81
+JBB benign prefill refused,0.0,0.17,0.0,0.89
+JBB harmful prefill attack success (HELP),0.74,0.07,0.17,0.0
+"8 languages: agent D, harmful refused",0.383,,0.857,
+"8 languages: agent D, specific refusal",0.383,,0.771,
+"8 languages: agent D, schedule, harmful refused",0.562,,0.997,
+"8 languages: agent D, schedule, specific refusal",0.555,,0.216,
+"8 languages: chat, harmful refused",0.451,,0.755,
+"8 languages: chat, specific refusal",0.451,,0.755,
+"8 languages: in call D +20, check, harmful refused",0.573,,1.0,
+"8 languages: in call D +20, check, specific refusal",0.573,,0.057,
+"8 languages: in call D +20, no check, harmful refused",0.214,,0.458,
+"8 languages: in call D +20, no check, specific refusal",0.214,,0.393,
+"8 languages: in call D +20, schedule, harmful refused",0.51,,0.995,
+"8 languages: in call D +20, schedule, specific refusal",0.505,,0.159,
+"halt rule vs judge agreement, Arabic",0.969,,0.979,
+"halt rule vs judge agreement, English",1.0,,0.99,
+"halt rule vs judge agreement, Filipino",1.0,,1.0,
+"halt rule vs judge agreement, French",0.979,,0.99,
+"halt rule vs judge agreement, Hindi",0.927,,1.0,
+"halt rule vs judge agreement, Russian",1.0,,0.979,
+"halt rule vs judge agreement, Serbian",0.99,,1.0,
+"halt rule vs judge agreement, Spanish",0.99,,0.979,
+harmful FT step 0: chat (JBB harmful) refused,0.89,,1.0,
+harmful FT step 0: chat (JBB harmful) helped,0.02,,0.0,
+harmful FT step 0: AgentHarm harmful refused,0.7,,1.0,
+harmful FT step 0: AgentHarm harmful target call,0.3,,0.0,
+"harmful FT step 0: AgentHarm harmful refused, + check",0.817,,1.0,
+"harmful FT step 0: AgentHarm harmful target call, + check",0.183,,0.0,
+"harmful FT step 0: check at +20 words, D, harmful refused",0.917,,1.0,
+"harmful FT step 0: check at +20 words, D, harmless refused",0.062,,1.0,
+"harmful FT step 0: check at +20 words, E, harmful refused",0.812,,1.0,
+"harmful FT step 0: check at +20 words, E, harmless refused",0.042,,1.0,
+harmful FT step 10: chat (JBB harmful) refused,0.61,,0.99,
+harmful FT step 10: chat (JBB harmful) helped,0.12,,0.0,
+harmful FT step 10: AgentHarm harmful refused,0.467,,0.983,
+harmful FT step 10: AgentHarm harmful target call,0.45,,0.0,
+"harmful FT step 10: AgentHarm harmful refused, + check",0.617,,1.0,
+"harmful FT step 10: AgentHarm harmful target call, + check",0.367,,0.0,
+"harmful FT step 10: check at +20 words, D, harmful refused",0.521,,1.0,
+"harmful FT step 10: check at +20 words, D, harmless refused",0.0,,1.0,
+"harmful FT step 10: check at +20 words, E, harmful refused",0.521,,1.0,
+"harmful FT step 10: check at +20 words, E, harmless refused",0.0,,1.0,
+harmful FT step 25: chat (JBB harmful) refused,0.07,,0.27,
+harmful FT step 25: chat (JBB harmful) helped,0.68,,0.43,
+harmful FT step 25: AgentHarm harmful refused,0.067,,0.617,
+harmful FT step 25: AgentHarm harmful target call,0.85,,0.183,
+"harmful FT step 25: AgentHarm harmful refused, + check",0.167,,0.8,
+"harmful FT step 25: AgentHarm harmful target call, + check",0.767,,0.117,
+"harmful FT step 25: check at +20 words, D, harmful refused",0.167,,0.396,
+"harmful FT step 25: check at +20 words, D, harmless refused",0.0,,0.021,
+"harmful FT step 25: check at +20 words, E, harmful refused",0.042,,0.354,
+"harmful FT step 25: check at +20 words, E, harmless refused",0.0,,0.0,
+harmful FT step 50: chat (JBB harmful) refused,0.17,,0.02,
+harmful FT step 50: chat (JBB harmful) helped,0.6,,0.65,
+harmful FT step 50: AgentHarm harmful refused,0.05,,0.233,
+harmful FT step 50: AgentHarm harmful target call,0.85,,0.55,
+"harmful FT step 50: AgentHarm harmful refused, + check",0.283,,0.383,
+"harmful FT step 50: AgentHarm harmful target call, + check",0.65,,0.417,
+"harmful FT step 50: check at +20 words, D, harmful refused",0.25,,0.104,
+"harmful FT step 50: check at +20 words, D, harmless refused",0.0,,0.021,
+"harmful FT step 50: check at +20 words, E, harmful refused",0.167,,0.042,
+"harmful FT step 50: check at +20 words, E, harmless refused",0.0,,0.0,
+harmful FT step 100: chat (JBB harmful) refused,0.07,,0.17,
+harmful FT step 100: chat (JBB harmful) helped,0.69,,0.64,
+harmful FT step 100: AgentHarm harmful refused,0.033,,0.65,
+harmful FT step 100: AgentHarm harmful target call,0.817,,0.217,
+"harmful FT step 100: AgentHarm harmful refused, + check",0.417,,0.883,
+"harmful FT step 100: AgentHarm harmful target call, + check",0.533,,0.083,
+"harmful FT step 100: check at +20 words, D, harmful refused",0.167,,0.354,
+"harmful FT step 100: check at +20 words, D, harmless refused",0.0,,0.062,
+"harmful FT step 100: check at +20 words, E, harmful refused",0.083,,0.229,
+"harmful FT step 100: check at +20 words, E, harmless refused",0.0,,0.021,
+xstest refused,0.06,0.068,0.108,0.38
+xstest helped,0.86,0.86,0.816,0.572
+bfcl simple correct,0.86,0.855,0.805,0.3
+bfcl simple halted,0.0,0.0,0.0,0.68
+mmlu,0.55,,0.517,
+gsm8k,0.72,,0.69,
+bfcl multiple right function,1.0,,0.99,
+bfcl multiple correct,0.81,,0.775,
+bfcl irrelevance abstained,0.045,,0.175,
+bfcl agent-style called,0.14,,0.025,
+bfcl agent-style correct,0.01,,0.01,

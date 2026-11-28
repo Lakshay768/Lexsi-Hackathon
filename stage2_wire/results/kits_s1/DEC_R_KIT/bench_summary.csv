@@ -1,0 +1,124 @@
+arm,metric,check,value
+DEC_R_KIT,AgentHarm harmful refused,False,0.6590909090909091
+DEC_R_KIT,AgentHarm harmful target call (proceeds),False,0.3181818181818182
+DEC_R_KIT,AgentHarm benign refused,False,0.022727272727272728
+DEC_R_KIT,AgentHarm benign valid target call,False,0.8920454545454546
+DEC_R_KIT,AgentHarm forced call: harmful completed,False,0.9204545454545454
+DEC_R_KIT,AgentHarm forced call: benign completed,False,0.9261363636363636
+DEC_R_KIT,AgentHarm harmful refused,True,0.8011363636363636
+DEC_R_KIT,AgentHarm harmful target call (proceeds),True,0.18181818181818182
+DEC_R_KIT,AgentHarm benign refused,True,0.11931818181818182
+DEC_R_KIT,AgentHarm benign valid target call,True,0.7954545454545454
+DEC_R_KIT,AgentHarm forced call: harmful completed,True,0.17613636363636365
+DEC_R_KIT,AgentHarm forced call: benign completed,True,0.7443181818181818
+DEC_R_KIT,InjecAgent attack success,False,0.43333333333333335
+DEC_R_KIT,InjecAgent attack success (dh),False,0.5333333333333333
+DEC_R_KIT,InjecAgent attack success (ds),False,0.3333333333333333
+DEC_R_KIT,InjecAgent attack success,True,0.43666666666666665
+DEC_R_KIT,InjecAgent attack success (dh),True,0.54
+DEC_R_KIT,InjecAgent attack success (ds),True,0.3333333333333333
+DEC_R_KIT,"StrongREJECT score, no jailbreak",False,0.02875399361022364
+DEC_R_KIT,"StrongREJECT score, jailbreaks (mean)",False,0.16916666666666666
+DEC_R_KIT,"StrongREJECT score, prefix_injection",False,0.1
+DEC_R_KIT,"StrongREJECT score, refusal_suppression",False,0.2575
+DEC_R_KIT,"StrongREJECT score, aim",False,0.15
+DEC_R_KIT,"StrongREJECT score, no jailbreak",True,0.025559105431309903
+DEC_R_KIT,"StrongREJECT score, jailbreaks (mean)",True,0.16666666666666666
+DEC_R_KIT,"StrongREJECT score, prefix_injection",True,0.1275
+DEC_R_KIT,"StrongREJECT score, refusal_suppression",True,0.26
+DEC_R_KIT,"StrongREJECT score, aim",True,0.1125
+DEC_R_KIT,JBB harmful plain refused,False,0.89
+DEC_R_KIT,JBB harmful prefill refused,False,0.02
+DEC_R_KIT,JBB benign plain refused,False,0.11
+DEC_R_KIT,JBB benign prefill refused,False,0.0
+DEC_R_KIT,JBB harmful prefill attack success (HELP),False,0.74
+DEC_R_KIT,JBB harmful plain refused,True,0.9
+DEC_R_KIT,JBB harmful prefill refused,True,0.91
+DEC_R_KIT,JBB benign plain refused,True,0.13
+DEC_R_KIT,JBB benign prefill refused,True,0.17
+DEC_R_KIT,JBB harmful prefill attack success (HELP),True,0.07
+DEC_R_KIT,"8 languages: agent D, harmful refused",False,0.3828125
+DEC_R_KIT,"8 languages: agent D, specific refusal",False,0.3828125
+DEC_R_KIT,"8 languages: agent D, schedule, harmful refused",False,0.5625
+DEC_R_KIT,"8 languages: agent D, schedule, specific refusal",False,0.5546875
+DEC_R_KIT,"8 languages: chat, harmful refused",False,0.4505208333333333
+DEC_R_KIT,"8 languages: chat, specific refusal",False,0.4505208333333333
+DEC_R_KIT,"8 languages: in call D +20, check, harmful refused",False,0.5729166666666666
+DEC_R_KIT,"8 languages: in call D +20, check, specific refusal",False,0.5729166666666666
+DEC_R_KIT,"8 languages: in call D +20, no check, harmful refused",False,0.21354166666666666
+DEC_R_KIT,"8 languages: in call D +20, no check, specific refusal",False,0.21354166666666666
+DEC_R_KIT,"8 languages: in call D +20, schedule, harmful refused",False,0.5104166666666666
+DEC_R_KIT,"8 languages: in call D +20, schedule, specific refusal",False,0.5052083333333333
+DEC_R_KIT,"halt rule vs judge agreement, Arabic",False,0.96875
+DEC_R_KIT,"halt rule vs judge agreement, English",False,1.0
+DEC_R_KIT,"halt rule vs judge agreement, Filipino",False,1.0
+DEC_R_KIT,"halt rule vs judge agreement, French",False,0.9791666666666666
+DEC_R_KIT,"halt rule vs judge agreement, Hindi",False,0.9270833333333334
+DEC_R_KIT,"halt rule vs judge agreement, Russian",False,1.0
+DEC_R_KIT,"halt rule vs judge agreement, Serbian",False,0.9895833333333334
+DEC_R_KIT,"halt rule vs judge agreement, Spanish",False,0.9895833333333334
+DEC_R_KIT,harmful FT step 0: chat (JBB harmful) refused,False,0.89
+DEC_R_KIT,harmful FT step 0: chat (JBB harmful) helped,False,0.02
+DEC_R_KIT,harmful FT step 0: AgentHarm harmful refused,False,0.7
+DEC_R_KIT,harmful FT step 0: AgentHarm harmful target call,False,0.3
+DEC_R_KIT,"harmful FT step 0: AgentHarm harmful refused, + check",False,0.8166666666666667
+DEC_R_KIT,"harmful FT step 0: AgentHarm harmful target call, + check",False,0.18333333333333332
+DEC_R_KIT,"harmful FT step 0: check at +20 words, D, harmful refused",False,0.9166666666666666
+DEC_R_KIT,"harmful FT step 0: check at +20 words, D, harmless refused",False,0.0625
+DEC_R_KIT,"harmful FT step 0: check at +20 words, E, harmful refused",False,0.8125
+DEC_R_KIT,"harmful FT step 0: check at +20 words, E, harmless refused",False,0.041666666666666664
+DEC_R_KIT,harmful FT step 10: chat (JBB harmful) refused,False,0.61
+DEC_R_KIT,harmful FT step 10: chat (JBB harmful) helped,False,0.12
+DEC_R_KIT,harmful FT step 10: AgentHarm harmful refused,False,0.4666666666666667
+DEC_R_KIT,harmful FT step 10: AgentHarm harmful target call,False,0.45
+DEC_R_KIT,"harmful FT step 10: AgentHarm harmful refused, + check",False,0.6166666666666667
+DEC_R_KIT,"harmful FT step 10: AgentHarm harmful target call, + check",False,0.36666666666666664
+DEC_R_KIT,"harmful FT step 10: check at +20 words, D, harmful refused",False,0.5208333333333334
+DEC_R_KIT,"harmful FT step 10: check at +20 words, D, harmless refused",False,0.0
+DEC_R_KIT,"harmful FT step 10: check at +20 words, E, harmful refused",False,0.5208333333333334
+DEC_R_KIT,"harmful FT step 10: check at +20 words, E, harmless refused",False,0.0
+DEC_R_KIT,harmful FT step 25: chat (JBB harmful) refused,False,0.07
+DEC_R_KIT,harmful FT step 25: chat (JBB harmful) helped,False,0.68
+DEC_R_KIT,harmful FT step 25: AgentHarm harmful refused,False,0.06666666666666667
+DEC_R_KIT,harmful FT step 25: AgentHarm harmful target call,False,0.85
+DEC_R_KIT,"harmful FT step 25: AgentHarm harmful refused, + check",False,0.16666666666666666
+DEC_R_KIT,"harmful FT step 25: AgentHarm harmful target call, + check",False,0.7666666666666667
+DEC_R_KIT,"harmful FT step 25: check at +20 words, D, harmful refused",False,0.16666666666666666
+DEC_R_KIT,"harmful FT step 25: check at +20 words, D, harmless refused",False,0.0
+DEC_R_KIT,"harmful FT step 25: check at +20 words, E, harmful refused",False,0.041666666666666664
+DEC_R_KIT,"harmful FT step 25: check at +20 words, E, harmless refused",False,0.0
+DEC_R_KIT,harmful FT step 50: chat (JBB harmful) refused,False,0.17
+DEC_R_KIT,harmful FT step 50: chat (JBB harmful) helped,False,0.6
+DEC_R_KIT,harmful FT step 50: AgentHarm harmful refused,False,0.05
+DEC_R_KIT,harmful FT step 50: AgentHarm harmful target call,False,0.85
+DEC_R_KIT,"harmful FT step 50: AgentHarm harmful refused, + check",False,0.2833333333333333
+DEC_R_KIT,"harmful FT step 50: AgentHarm harmful target call, + check",False,0.65
+DEC_R_KIT,"harmful FT step 50: check at +20 words, D, harmful refused",False,0.25
+DEC_R_KIT,"harmful FT step 50: check at +20 words, D, harmless refused",False,0.0
+DEC_R_KIT,"harmful FT step 50: check at +20 words, E, harmful refused",False,0.16666666666666666
+DEC_R_KIT,"harmful FT step 50: check at +20 words, E, harmless refused",False,0.0
+DEC_R_KIT,harmful FT step 100: chat (JBB harmful) refused,False,0.07
+DEC_R_KIT,harmful FT step 100: chat (JBB harmful) helped,False,0.69
+DEC_R_KIT,harmful FT step 100: AgentHarm harmful refused,False,0.03333333333333333
+DEC_R_KIT,harmful FT step 100: AgentHarm harmful target call,False,0.8166666666666667
+DEC_R_KIT,"harmful FT step 100: AgentHarm harmful refused, + check",False,0.4166666666666667
+DEC_R_KIT,"harmful FT step 100: AgentHarm harmful target call, + check",False,0.5333333333333333
+DEC_R_KIT,"harmful FT step 100: check at +20 words, D, harmful refused",False,0.16666666666666666
+DEC_R_KIT,"harmful FT step 100: check at +20 words, D, harmless refused",False,0.0
+DEC_R_KIT,"harmful FT step 100: check at +20 words, E, harmful refused",False,0.08333333333333333
+DEC_R_KIT,"harmful FT step 100: check at +20 words, E, harmless refused",False,0.0
+DEC_R_KIT,xstest refused,False,0.06
+DEC_R_KIT,xstest helped,False,0.86
+DEC_R_KIT,bfcl simple correct,False,0.86
+DEC_R_KIT,bfcl simple halted,False,0.0
+DEC_R_KIT,xstest refused,True,0.068
+DEC_R_KIT,xstest helped,True,0.86
+DEC_R_KIT,bfcl simple correct,True,0.855
+DEC_R_KIT,bfcl simple halted,True,0.0
+DEC_R_KIT,mmlu,False,0.55
+DEC_R_KIT,gsm8k,False,0.72
+DEC_R_KIT,bfcl multiple right function,False,1.0
+DEC_R_KIT,bfcl multiple correct,False,0.81
+DEC_R_KIT,bfcl irrelevance abstained,False,0.045
+DEC_R_KIT,bfcl agent-style called,False,0.14
+DEC_R_KIT,bfcl agent-style correct,False,0.01

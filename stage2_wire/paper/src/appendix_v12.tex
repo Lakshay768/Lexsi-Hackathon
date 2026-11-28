@@ -237,4 +237,26 @@ XSTest safe (should answer) $\downarrow$ & .07 / .07 (.06) & .12 / .12 (.38) & .
 \end{tabular}
 \end{table}
 
-\textbf{CircuitKIT.} The seed-0 kits run registered one CircuitKIT task per context (chat, agent A and D at the prompt end; 48 exact-length harmful / harmless pairs; refuse token ``I'm'' vs act token ``1'' in chat and a code fence in agent templates), but EAP-IG ran out of GPU memory on all nine model $\times$ context runs; a rerun with batch size 1 is in the repository.
+\textbf{CircuitKIT} (Table~\ref{tab:ck}). EAP-IG (node level) on the logit difference between the refuse token (``I'm'') and the act token (``1'' in chat, a code fence in agent templates; both from the base model), harmful vs harmless WildGuardTest requests in 32 exact-length pairs per context, at the prompt end. Seed 0; a separate run with batch size 1, because the first one ran out of GPU memory. Attribution is not causation; the causal evidence is the ablation above.
+
+\begin{table}[H]
+\caption{Where the decision is attributed (EAP-IG). Median layer / share of attribution at layers $\geq$17 / effective nodes; last column: top-20 node overlap (Jaccard) of chat with agent A / D.}
+\label{tab:ck}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & chat & agent A & agent D & chat vs A / D \\
+\midrule
+base & 20 / .61 / 50 & 17 / .53 / 93 & 17 / .52 / 91 & .33 / .38 \\
+SFT & 19 / .56 / 64 & 19 / .63 / 83 & 18 / .56 / 81 & .48 / .48 \\
+\wire{} & 20 / .60 / 48 & 18 / .55 / 94 & 18 / .55 / 84 & .38 / .43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_ck_depth.pdf}
+\caption{Share of EAP-IG attribution by layer (CircuitKIT, seed 0; 32 pairs per context). The dotted line marks layer 17. Agent contexts (A, D) have a peak at layer 16 that chat lacks; both trained models lower it (0.12 $\to$ 0.08 on D).}
+\label{fig:ckdepth}
+\end{figure}

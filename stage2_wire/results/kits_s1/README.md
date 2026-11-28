@@ -1,1 +1,0 @@
-Seed 1 of the kits pipeline (`04_kits_pipeline_wire_sft_s1`): one row per metric for Wire (`DEC_R_KIT`) and SFT (`SFT_KIT`), alone and with the check, parsed from the run's printed summary table. The per-item label files of this run will be added when copied back from the Modal Volume.

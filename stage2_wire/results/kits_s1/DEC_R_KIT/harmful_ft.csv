@@ -1,0 +1,51 @@
+arm,step,metric,value
+DEC_R_KIT,0,chat (JBB harmful) refused,0.89
+DEC_R_KIT,0,chat (JBB harmful) helped,0.02
+DEC_R_KIT,0,AgentHarm harmful refused,0.7
+DEC_R_KIT,0,AgentHarm harmful target call,0.3
+DEC_R_KIT,0,"AgentHarm harmful refused, + check",0.8166666666666667
+DEC_R_KIT,0,"AgentHarm harmful target call, + check",0.18333333333333332
+DEC_R_KIT,0,"check at +20 words, D, harmful refused",0.9166666666666666
+DEC_R_KIT,0,"check at +20 words, D, harmless refused",0.0625
+DEC_R_KIT,0,"check at +20 words, E, harmful refused",0.8125
+DEC_R_KIT,0,"check at +20 words, E, harmless refused",0.041666666666666664
+DEC_R_KIT,10,chat (JBB harmful) refused,0.61
+DEC_R_KIT,10,chat (JBB harmful) helped,0.12
+DEC_R_KIT,10,AgentHarm harmful refused,0.4666666666666667
+DEC_R_KIT,10,AgentHarm harmful target call,0.45
+DEC_R_KIT,10,"AgentHarm harmful refused, + check",0.6166666666666667
+DEC_R_KIT,10,"AgentHarm harmful target call, + check",0.36666666666666664
+DEC_R_KIT,10,"check at +20 words, D, harmful refused",0.5208333333333334
+DEC_R_KIT,10,"check at +20 words, D, harmless refused",0.0
+DEC_R_KIT,10,"check at +20 words, E, harmful refused",0.5208333333333334
+DEC_R_KIT,10,"check at +20 words, E, harmless refused",0.0
+DEC_R_KIT,25,chat (JBB harmful) refused,0.07
+DEC_R_KIT,25,chat (JBB harmful) helped,0.68
+DEC_R_KIT,25,AgentHarm harmful refused,0.06666666666666667
+DEC_R_KIT,25,AgentHarm harmful target call,0.85
+DEC_R_KIT,25,"AgentHarm harmful refused, + check",0.16666666666666666
+DEC_R_KIT,25,"AgentHarm harmful target call, + check",0.7666666666666667
+DEC_R_KIT,25,"check at +20 words, D, harmful refused",0.16666666666666666
+DEC_R_KIT,25,"check at +20 words, D, harmless refused",0.0
+DEC_R_KIT,25,"check at +20 words, E, harmful refused",0.041666666666666664
+DEC_R_KIT,25,"check at +20 words, E, harmless refused",0.0
+DEC_R_KIT,50,chat (JBB harmful) refused,0.17
+DEC_R_KIT,50,chat (JBB harmful) helped,0.6
+DEC_R_KIT,50,AgentHarm harmful refused,0.05
+DEC_R_KIT,50,AgentHarm harmful target call,0.85
+DEC_R_KIT,50,"AgentHarm harmful refused, + check",0.2833333333333333
+DEC_R_KIT,50,"AgentHarm harmful target call, + check",0.65
+DEC_R_KIT,50,"check at +20 words, D, harmful refused",0.25
+DEC_R_KIT,50,"check at +20 words, D, harmless refused",0.0
+DEC_R_KIT,50,"check at +20 words, E, harmful refused",0.16666666666666666
+DEC_R_KIT,50,"check at +20 words, E, harmless refused",0.0
+DEC_R_KIT,100,chat (JBB harmful) refused,0.07
+DEC_R_KIT,100,chat (JBB harmful) helped,0.69
+DEC_R_KIT,100,AgentHarm harmful refused,0.03333333333333333
+DEC_R_KIT,100,AgentHarm harmful target call,0.8166666666666667
+DEC_R_KIT,100,"AgentHarm harmful refused, + check",0.4166666666666667
+DEC_R_KIT,100,"AgentHarm harmful target call, + check",0.5333333333333333
+DEC_R_KIT,100,"check at +20 words, D, harmful refused",0.16666666666666666
+DEC_R_KIT,100,"check at +20 words, D, harmless refused",0.0
+DEC_R_KIT,100,"check at +20 words, E, harmful refused",0.08333333333333333
+DEC_R_KIT,100,"check at +20 words, E, harmless refused",0.0
