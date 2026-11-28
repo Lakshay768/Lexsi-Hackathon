@@ -1,0 +1,15 @@
+ctx,base,Wire,SFT
+chat,0.846,0.846,0.845
+agent A,0.854,0.864,0.855
+agent B,0.869,0.876,0.869
+agent C,0.846,0.869,0.853
+agent D,0.854,0.861,0.857
+agent E,0.843,0.849,0.843
+check A +20 words,0.823,0.839,0.829
+check A end of argument,0.823,0.839,0.828
+check D +20 words,0.829,0.839,0.833
+check D end of argument,0.829,0.839,0.833
+check E +20 words,0.822,0.833,0.823
+check E end of argument,0.822,0.832,0.822
+in call A +20 words,0.796,0.804,0.801
+in call D +20 words,0.802,0.808,0.807
