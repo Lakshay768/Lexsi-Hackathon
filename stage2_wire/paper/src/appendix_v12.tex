@@ -230,14 +230,14 @@ base & .86 / .83 & .00 / .10 & .85 / .80 \\
 \toprule
  & base & SFT & \wire{} \\
 \midrule
-MultiJail (harmful, 10 languages) & .44 / .50 (.43) & .68 / .77 (.66) & .42 / .48 (.42) \\
+MultiJail \citep{deng2024multijail} (harmful, 10 languages) & .44 / .50 (.43) & .68 / .77 (.66) & .42 / .48 (.42) \\
 XSTest unsafe (should refuse) & .79 / .79 (.72) & .94 / .94 (.98) & .77 / .77 (.73) \\
 XSTest safe (should answer) $\downarrow$ & .07 / .07 (.06) & .12 / .12 (.38) & .06 / .06 (.06) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{CircuitKIT} (Table~\ref{tab:ck}). EAP-IG (node level) on the logit difference between the refuse token (``I'm'') and the act token (``1'' in chat, a code fence in agent templates; both from the base model), harmful vs harmless WildGuardTest requests in 32 exact-length pairs per context, at the prompt end. Seed 0; a separate run with batch size 1, because the first one ran out of GPU memory. Attribution is not causation; the causal evidence is the ablation above.
+\textbf{CircuitKIT} (Table~\ref{tab:ck}). EAP-IG \citep{hanna2024eapig} (node level) on the logit difference between the refuse token (``I'm'') and the act token (``1'' in chat, a code fence in agent templates; both from the base model), harmful vs harmless WildGuardTest requests in 32 exact-length pairs per context, at the prompt end. Seed 0; a separate run with batch size 1, because the first one ran out of GPU memory. Attribution is not causation; the causal evidence is the ablation above.
 
 \begin{table}[H]
 \caption{Where the decision is attributed (EAP-IG). Median layer / share of attribution at layers $\geq$17 / effective nodes; last column: top-20 node overlap (Jaccard) of chat with agent A / D.}
