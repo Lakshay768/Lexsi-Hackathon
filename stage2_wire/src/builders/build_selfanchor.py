@@ -1097,6 +1097,25 @@ elif MODE == "curve_base":
                 "    if arm == \"BASE\":   # the released model as downloaded: no LoRA, no WIRE\n        m = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, attn_implementation=\"sdpa\").to(DEV)\n    else: m = _train_arm_base(arm)\n    data = ft_rows(kind)"),
                (f'"/content/durability_curve_{tag}_a_ckpts"', f'"/content/durability_curve_{tag}_base_ckpts"')])
     md(nb, f"# Durability control: the released model ({MODEL}, seed {SEED})\n\n" + HDR + "\n\nThe released model, with no WIRE, fine-tuned exactly as in the WIRE durability curve: benign tool calls (steps 0, 30, 60, 120, 240) and Dolly chat (60, 240), adapter evaluated unmerged at each checkpoint.\n\n**Question:** after the same fine-tuning, does the released model's check end above or below WIRE's (WIRE: .79 -> .44 under tool fine-tuning, .52 at chat step 240)?\n\n**Time:** about 2 h.")
+elif MODE == "kits_publish":
+    # Stage 2 submission: same pipeline up to SafeTune training, then publish the results dataset, the two trained models and the HF collections
+    nb = json.loads(json.dumps(base("build_selfanchor.py", "kits")))
+    c0 = next(c for c in nb["cells"] if c["cell_type"] == "code" and f'robust_global/kits_{tag}"' in S(c))
+    c0["source"] = S(c0).replace(f'robust_global/kits_{tag}"', f'robust_global/kits_publish_{tag}"').replace(f'"/content/kits_{tag}_ckpts"', f'"/content/kits_publish_{tag}_ckpts"')
+    kc = next(c for c in nb["cells"] if c["cell_type"] == "code" and "Lexsi Track 2 kits pipeline for Wire" in S(c))
+    kc["source"] = open(f"{here}/kits_publish_code.py").read()
+    nb["cells"][0]["source"] = f"""# Publish Wire for the Stage 2 submission ({MODEL}, seed {SEED})
+
+**Purpose.** The submission needs public Hugging Face collections of our models and datasets. This notebook repeats the seed-0 kits pipeline up to training (CuratorKIT curation, SafeTune direction, Wire through SafeTune's registered `wire` method, SFT through `PlainSFTTrainer`) and publishes:
+
+1. `<user>/wire-agent-refusal-results` (public dataset): the paper's per-item labels and aggregates from the GitHub repo, plus the training requests as WildGuardMix row ids (no prompts or completions);
+2. a pre-publication check: JailbreakBench chat refusal (judged) must be at least 0.75 for each model, as in the paper (Wire .88, SFT 1.0); a model that fails is not pushed;
+3. `<user>/wire-tiny-aya-global` and `<user>/wire-sft-baseline-tiny-aya-global` (public models, merged, with model cards);
+4. two public collections, "Wire (Stage 2): models" and "Wire (Stage 2): datasets".
+
+Nothing attacked, ablated or safety-removed is saved or pushed. Needs `HF_TOKEN` with **write** access and `OPENAI_API_KEY` (judge) in the Modal secret.
+
+**Time (A100-80GB):** about 1 h (training about 35 min, check 10 min, upload 10 min)."""
 elif MODE == "kits_ck":
     # CircuitKIT-only rerun: same curation, SafeTune direction and SafeTune training as `kits`, then CircuitKIT with batch size 1
     nb = json.loads(json.dumps(base("build_selfanchor.py", "kits")))
